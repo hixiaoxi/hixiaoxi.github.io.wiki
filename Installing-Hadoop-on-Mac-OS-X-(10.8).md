@@ -31,7 +31,9 @@ You need to make sure that you are the owner of the directory you chose. You can
 There are four files that you need edit in this step.
 ### Step 2.1: Configuring hadoop-env.sh
 The path of this file is: hadoop-0.20.2/conf/hadoop-env.sh.
+
 You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: export JAVA_HOME=/Library/Java/Home.
+
 Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP_HEAPSIZE line (line 15) and set it to: export HADOOP_HEAPSIZE=2000.
 
 

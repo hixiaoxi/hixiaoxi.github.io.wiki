@@ -49,6 +49,7 @@ You need to make your `core-site.xml` similar to the following configuration:
         <value>/tmp/hadoop</value>
         <description>A base for other temporary directories.</description>
     </property>
+
     <property>
         <name>fs.default.name</name>
         <value>hdfs://localhost:9000</value>

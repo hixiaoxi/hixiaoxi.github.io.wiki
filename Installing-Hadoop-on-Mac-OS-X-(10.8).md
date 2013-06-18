@@ -29,14 +29,14 @@ You need to make sure that you are the owner of the directory you chose. Suppose
 
 ## Step 3: Configuring Hadoop
 There are four files that you need edit in this step.
-### Step 2.1: Configuring hadoop-env.sh
+### Step 3.1: Configuring hadoop-env.sh
 The path of this file is: `hadoop-0.20.2/conf/hadoop-env.sh`.
 
 You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: `export JAVA_HOME=/Library/Java/Home`.
 
 Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP_HEAPSIZE line (line 15) and set it to: `export HADOOP_HEAPSIZE=2000`.
 
-### Step 2.2: Configuring core-site.xml
+### Step 3.2: Configuring core-site.xml
 The path of this file is: `hadoop-0.20.2/conf/core-site.xml`.
 
 In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. You also need to set the `fs.default.name` in core-site.xml.
@@ -55,7 +55,7 @@ You need to make your `core-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-### Step 2.3: Configuring hdfs-site.xml
+### Step 3.3: Configuring hdfs-site.xml
 The path of this file is: `hadoop-0.20.2/conf/hdfs-site.xml`.
 
 In `hdfs-site.xml`, you should set `dfs.replication` (data replication number) for Hadoop. In this local Hadoop version, you can just set this value to `1`. In a real distribute system, you can set this value to some other number in order to guarantee the success of job flow and fulfill data backup. For instance, you set this value to 2, then Hadoop will put the same data in 2 different machine and use the nearest machine for the required data.
@@ -69,12 +69,12 @@ You need to make your `hdfs-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-### Step 2.4: Configuring mapred-site.xml
+### Step 3.4: Configuring mapred-site.xml
 The path of this file is: `hadoop-0.20.2/conf/mapred-site.xml`.
 
 In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.reduce.tasks.maximum`. 
 
-`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. The setting method of `mapred.tasktracker.reduce.tasks.maximum` is the same with setting method of `mapred.tasktracker.map.tasks.maximum`.
+`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. `mapred.tasktracker.reduce.tasks.maximum` shares the same setting method with `mapred.tasktracker.map.tasks.maximum`.
 
 You need to make your `mapred-site.xml` similar to the following configuration:
 ```
@@ -95,7 +95,10 @@ You need to make your `mapred-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-
+## Step 4: Format, Start and Test
+This is the final step to install installing Hadoop on Mac OS X (10.8)
+### Step 4.1: Format
+Hadoop need Hadoop Distributed File System (HDFS) to store input data, output data and other data. So we need to format part
 
 
 

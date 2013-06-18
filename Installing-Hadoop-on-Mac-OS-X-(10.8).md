@@ -98,7 +98,12 @@ You need to make your `mapred-site.xml` similar to the following configuration:
 ## Step 4: Format, Start and Test
 This is the final step to install installing Hadoop on Mac OS X (10.8)
 ### Step 4.1: Format
-Hadoop need Hadoop Distributed File System (HDFS) to store input data, output data and other data. So we need to format part
+Hadoop need Hadoop Distributed File System (HDFS) to store data. So we need to format part of our disk into HDFS before running Hadoop. Change directory to `hadoop-0.20.2/bin`, then Use this command to format: `./hadoop namenode -format`.
+
+### Step 4.2: Start
+Then at the same directory, you need start the Hadoop by this command: `./start-all.sh `.
+
+
 
 
 

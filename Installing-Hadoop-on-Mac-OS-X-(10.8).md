@@ -72,8 +72,11 @@ You need to make your `hdfs-site.xml` similar to the following configuration:
 ### Step 2.4: Configuring mapred-site.xml
 The path of this file is: `hadoop-0.20.2/conf/mapred-site.xml`.
 
-In `mapred-site.xml`, you should set `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.map.tasks.maximum`. 
+In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.reduce.tasks.maximum`. 
 
+`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. The setting method of `mapred.tasktracker.reduce.tasks.maximum` is the same with setting method of `mapred.tasktracker.map.tasks.maximum`.
+
+You need to make your `mapred-site.xml` similar to the following configuration:
 ```
 <configuration>
     <property>
@@ -92,6 +95,7 @@ In `mapred-site.xml`, you should set `mapred.job.tracker`, `mapred.tasktracker.m
     </property>
 </configuration>
 ```
+
 
 
 

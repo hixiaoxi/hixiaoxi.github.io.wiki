@@ -8,3 +8,13 @@ Before you install Hadoop on your Mac, you need make sure that:
 ## Step 1: Enable SSH to localhost
 ### Step 1.1: Remote Login
 You need to enable Remote Login first. Open your **"System Preferences"**, then **"Sharing"**. Check **"Remote Login"** in **"Sharing"** panel.
+
+### Step 1.2: SSH localhost
+We will use the following two commands to enable ssh localhost without password:
+
+`$:~ ssh-keygen -t rsa -P ""`
+
+`$:~ cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
+
+(Use the default path $HOME/.ssh/id_rsa.pub, directly click **enter** after the first command)
+

@@ -1,4 +1,4 @@
-Before you run Hadoop program on a big cluster of computers, it is helpful to debug and test the Hadoop program locally. Here are the steps for Installing Hadoop on Mac OS X (10.8). Because there are so many compatibility problems between Hadoop and Eclipse by using Homwbrew to install Hadoop automatically, we will download and install hadoop manually instead of using Homebrew. We will use hadoop-0.20.2 and eclipse-SDK-3.7.2-macosx-cocoa-x86_64 in this tutorial.
+Before you run Hadoop program on a big cluster of computers, it is helpful to debug and test the Hadoop program locally. Here are the steps for installing Hadoop on Mac OS X (10.8). Because there are so many compatibility problems between `Hadoop` and `Eclipse` by using `Homwbrew` to install `Hadoop` automatically, we will download and install `Hadoop` manually instead of using `Homebrew`. We will use `hadoop-0.20.2` and `eclipse-SDK-3.7.2-macosx-cocoa-x86_64` in this tutorial.
 
 Before you install Hadoop on your Mac, you need make sure that:
 
@@ -23,18 +23,75 @@ We will use the following two commands to enable ssh localhost without password:
 You can use this [LINK](http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) to download Hadoop-0.20.2.
 
 ### Step 2.2: Installing Hadoop
-Unpack the **hadoop-0.20.2.tar.gz** in any directory you want, I put it in /usr/local/. Use the following command for unpacking:`tar -xzvf hadoop-0.20.2.tar.gz`.
+Unpack the `hadoop-0.20.2.tar.gz` in any directory you want, I put it in /usr/local/. Use the following command for unpacking:`tar -xzvf hadoop-0.20.2.tar.gz`.
 
-You need to make sure that you are the owner of the directory you chose. You can use the following command to change the ownership of the directory, suppose that the user name of your Mac OS X is **user** :`chown -R user:user hadoop-0.20.2`.
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your Mac OS X is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user hadoop-0.20.2`.
 
 ## Step 3: Configuring Hadoop
 There are four files that you need edit in this step.
 ### Step 2.1: Configuring hadoop-env.sh
-The path of this file is: hadoop-0.20.2/conf/hadoop-env.sh.
+The path of this file is: `hadoop-0.20.2/conf/hadoop-env.sh`.
 
-You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: export JAVA_HOME=/Library/Java/Home.
+You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: `export JAVA_HOME=/Library/Java/Home`.
 
-Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP_HEAPSIZE line (line 15) and set it to: export HADOOP_HEAPSIZE=2000.
+Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP_HEAPSIZE line (line 15) and set it to: `export HADOOP_HEAPSIZE=2000`.
+
+### Step 2.2: Configuring core-site.xml
+The path of this file is: `hadoop-0.20.2/conf/core-site.xml`.
+
+In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. You also need to set the `fs.default.name` in core-site.xml.
+  
+You need to make your `core-site.xml` similar to the following configuration:
+```
+<configuration>
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/tmp/hadoop</value>
+        <description>A base for other temporary directories.</description>
+    </property>
+    <property>
+        <name>fs.default.name</name>
+        <value>hdfs://localhost:9000</value>
+    </property>
+</configuration>
+```
+### Step 2.3: Configuring hdfs-site.xml
+The path of this file is: `hadoop-0.20.2/conf/hdfs-site.xml`.
+
+In `hdfs-site.xml`, you should set `dfs.replication` (data replication number) for Hadoop. In this local Hadoop version, you can just set this value to `1`. In a real distribute system, you can set this value to some other number in order to guarantee the success of job flow and fulfill data backup. For instance, you set this value to 2, then Hadoop will put the same data in 2 different machine and use the nearest machine for the required data.
+
+You need to make your `hdfs-site.xml` similar to the following configuration:
+```
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property>
+</configuration>
+```
+### Step 2.4: Configuring mapred-site.xml
+The path of this file is: `hadoop-0.20.2/conf/mapred-site.xml`.
+
+In `mapred-site.xml`, you should set `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.map.tasks.maximum`. 
+
+```
+<configuration>
+    <property>
+        <name>mapred.job.tracker</name>
+        <value>localhost:9001</value>
+    </property>
+
+    <property>
+        <name>mapred.tasktracker.map.tasks.maximum</name>
+        <value>2</value>
+    </property>
+
+    <property>
+        <name>mapred.tasktracker.reduce.tasks.maximum</name>
+        <value>2</value>
+    </property>
+</configuration>
+```
 
 
 

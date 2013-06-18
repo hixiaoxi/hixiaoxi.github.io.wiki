@@ -95,13 +95,52 @@ You need to make your `mapred-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-## Step 4: Format, Start and Test
+## Step 4: Format, Start, and Test
 This is the final step to install installing Hadoop on Mac OS X (10.8)
 ### Step 4.1: Format
 Hadoop need Hadoop Distributed File System (HDFS) to store data. So we need to format part of our disk into HDFS before running Hadoop. Change directory to `hadoop-0.20.2/bin`, then Use this command to format: `./hadoop namenode -format`.
 
 ### Step 4.2: Start
-Then at the same directory, you need start the Hadoop by this command: `./start-all.sh `.
+Then at the same directory `hadoop-0.20.2/bin`, you need start the Hadoop by this command: `./start-all.sh `. After `./start-all.sh` command, you can check if everything goes well by this command `ps ax | grep hadoop | wc -l`. The expected output is 6. You can also check by access [NameNode](http://localhost:50070/dfshealth.jsp) `http://localhost:50070/dfshealth.jsp` and [Hadoop Map/Reduce Administration](http://localhost:50030/jobtracker.jsp) `http://localhost:50030/jobtracker.jsp`. If both `NameNode` and `Hadoop Map/Reduce Administration` can give you the running information of Hadoop, then everything works well. You can test by running sample program now.
+
+### Step 4.3: Test
+At the directory `hadoop-0.20.2`, you can use this command to check every sample MapReduce program and their description: `bin/hadoop jar hadoop-0.20.2-examples.jar`.
+
+You will get the output which is similar to the following output:
+```
+An example program must be given as the first argument.
+Valid program names are:
+  aggregatewordcount: An Aggregate based map/reduce program that counts the words in the input files.
+  aggregatewordhist: An Aggregate based map/reduce program that computes the histogram of the words in the input files.
+  dbcount: An example job that count the pageview counts from a database.
+  grep: A map/reduce program that counts the matches of a regex in the input.
+  join: A job that effects a join over sorted, equally partitioned datasets
+  multifilewc: A job that counts words from several files.
+  pentomino: A map/reduce tile laying program to find solutions to pentomino problems.
+  pi: A map/reduce program that estimates Pi using monte-carlo method.
+  randomtextwriter: A map/reduce program that writes 10GB of random textual data per node.
+  randomwriter: A map/reduce program that writes 10GB of random data per node.
+  secondarysort: An example defining a secondary sort to the reduce.
+  sleep: A job that sleeps at each map and reduce task.
+  sort: A map/reduce program that sorts the data written by the random writer.
+  sudoku: A sudoku solver.
+  teragen: Generate data for the terasort
+  terasort: Run the terasort
+  teravalidate: Checking results of terasort
+  wordcount: A map/reduce program that counts the words in the input files.
+```
+We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-0.20.2-examples.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
+
+Here are some Hadooop command:
+
+`bin/hadoop dfs -mkdir myDir`: create myDir on dfs
+
+`bin/hadoop dfs -put input myDir`: put input (folder or files) in myDir on dfs 
+
+
+Enjoy Hadoop at Mac OS X system.
+
+
 
 
 

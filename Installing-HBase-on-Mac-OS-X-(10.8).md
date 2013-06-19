@@ -1,0 +1,1 @@
+Installing HBase on Mac OS X (10.8)

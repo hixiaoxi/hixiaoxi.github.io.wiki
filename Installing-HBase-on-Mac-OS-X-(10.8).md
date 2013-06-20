@@ -8,4 +8,4 @@ Before you install `HBase` on your Mac, you need make sure that:
 
     3. You have Hadoop running on your OS X system.
 
-## Step 1: Downloading and Installing Hadoop
+## Step 1: Downloading and Installing HBase

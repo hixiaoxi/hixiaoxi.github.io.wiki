@@ -2,8 +2,9 @@ Before you run Hadoop program on a big cluster of computers, it is helpful to de
 
 Before you install Hadoop on your Mac, you need make sure that:
 
-1. You have Java and the latest JDK on your OS X system.
-2. You have ssh on your OS X system.
+    1. You have Java and the latest JDK on your OS X system.
+
+    2. You have ssh on your OS X system.
 
 ## Step 1: Enable SSH to localhost
 ### Step 1.1: Remote Login

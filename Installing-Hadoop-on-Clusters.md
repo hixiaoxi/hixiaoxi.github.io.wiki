@@ -1,4 +1,4 @@
-hadoop-1.1.2 and hbase-0.94.8
+`hadoop-1.1.2` and `hbase-0.94.8`
 
 
 除非运行在实现了持久化同步(sync)的HDFS上,HBase 将丢失所有数据。 Hadoop 0.20.2, Hadoop 0.20.203.0,及 Hadoop 0.20.204.0 不具有上述特性。当前Hadoop仅在Hadoop 0.20.205.x 或更高版本--包含hadoop 1.0.0 --具有持久化sync. Sync 必须显式开启。即 dfs.support.append 同时在客户端和服务器端设为真,客户端: hbase-site.xml ,服务器端: hdfs- site.xml

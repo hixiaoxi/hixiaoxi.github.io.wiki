@@ -53,6 +53,73 @@ You need to make your `hbase-site.xml` similar to the following configuration:
 </configuration>
 ```
 
-You may need to make folder for HBase in HDFS. As in `hbase-site.xml` my `hbase.rootdir` is `hdfs://localhost:9000/hbase`, I need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not. As you 
+You may need to make folder for HBase in HDFS. As in `hbase-site.xml` my (above) `hbase.rootdir` is `hdfs://localhost:9000/hbase`, I need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
 
-Then you can use your address of `hbase.master` to check the status of `HBase`.
+###Step 2.3: Replacing Hadoop Core Jar File
+As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-*-core.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`. If they are not the same, you need to replace the `hadoop-*-core.jar` in `hbase-0.94.8/lib` with `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`.
+
+## Step 3: Start, and Test
+###Step 3.1: Start
+Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://localhost:50070/dfshealth.jsp) to check the status of Hadoop: `http://localhost:50070/dfshealth.jsp`.
+
+At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://localhost:60010/master-status) to check the status of HBase: `http://localhost:60010/master-status`. If you get the information page about HBase, your HBase is working now.
+
+###Step 3.2: Test
+At the directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
+
+```
+HBase Shell; enter 'help<RETURN>' for list of supported commands.
+Type "exit<RETURN>" to leave the HBase Shell
+Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
+
+hbase(main):001:0>
+```
+You can use this command to check the status of HBase: `status`.
+
+```
+HBase Shell; enter 'help<RETURN>' for list of supported commands.
+Type "exit<RETURN>" to leave the HBase Shell
+Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
+
+hbase(main):001:0> status
+2 servers, 0 dead, 2.0000 average load
+```
+
+You can use this command to create tables in HBase: `create 't1', 'f1'`. `t1` is the name of table, 'f1' is the name of column.
+
+```
+hbase(main):001:0> create 't1', 'f1'
+0 row(s) in 7.0830 seconds
+```
+
+You can use this command to insert data to table in HBase: `put 't1', 'r1', 'f1', 'bar'`. `t1` is the name of table, 'r1' is the name of row, 'f1' is the name of column. Table name and column name must be the same with what you created before. In this example, I use this command 'create 't1', 'f1'`. So I should use 't1' and 'f1' in the insert command.
+
+```
+hbase(main):002:0> put 't1', 'r1', 'f1', 'bar'
+0 row(s) in 1.1590 seconds
+```
+
+You can use this command to show all tables in HBase: `list`. 
+
+```
+hbase(main):013:0> list
+TABLE                                                                                                         
+t1                                                                                                         
+t2                                                                                                            
+2 row(s) in 0.0460 seconds
+```
+
+You can use this command to show all rows in a particular table: `scan 't1'`.
+
+```
+hbase(main):004:0> scan 't1'
+ROW                            COLUMN+CELL                                                                          
+ r1                            column=f1:, timestamp=1371667797701, value=bar                                       
+ r2                            column=f1:, timestamp=1371669866989, value=foo                                       
+ r3                            column=f1:, timestamp=1371669881657, value=hello                                     
+ r4                            column=f1:, timestamp=1371673293218, value=value4                                    
+ ug                            column=f1:, timestamp=1371673303869, value=value4                                    
+5 row(s) in 0.2540 seconds
+```
+Enjoy HBase at Mac OS X system.
+

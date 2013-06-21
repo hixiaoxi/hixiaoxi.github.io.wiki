@@ -21,7 +21,7 @@ We will use the following two commands to enable ssh localhost without password:
 
 ## Step 2: Downloading and Installing Hadoop
 ### Step 2.1: Downloading Hadoop
-You can use this [LINK](http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) to download Hadoop-0.20.2.
+You can use this [link](http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) (http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) to download Hadoop-0.20.2.
 
 ### Step 2.2: Installing Hadoop
 Unpack the `hadoop-0.20.2.tar.gz` in any directory you want, I put it in /usr/local/. Use the following command for unpacking:`tar -xzvf hadoop-0.20.2.tar.gz`.

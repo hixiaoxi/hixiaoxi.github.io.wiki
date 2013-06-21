@@ -40,14 +40,19 @@ Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP
 ### Step 3.2: Configuring core-site.xml
 The path of this file is: `hadoop-0.20.2/conf/core-site.xml`.
 
-In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. You also need to set the `fs.default.name` in core-site.xml.
+In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like except under `/tmp` directory, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. 
+
+You may don't want to set `hadoop.tmp.dir` in `/tmp/hadoop` directory. Because Mac OS X will delete all files in `/tmp` directory, you should set `hadoop.tmp.dir` whichever directory you like except under `/tmp` directory.
+
+
+You also need to set the `fs.default.name` in core-site.xml.
   
 You need to make your `core-site.xml` similar to the following configuration:
 ```
 <configuration>
     <property>
         <name>hadoop.tmp.dir</name>
-        <value>/tmp/hadoop</value>
+        <value>/usr/local/hadoop-hdfs/hadoop</value>
         <description>A base for other temporary directories.</description>
     </property>
 

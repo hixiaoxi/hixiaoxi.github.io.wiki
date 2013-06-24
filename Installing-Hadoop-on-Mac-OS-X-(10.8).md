@@ -136,6 +136,8 @@ Valid program names are:
   teravalidate: Checking results of terasort
   wordcount: A map/reduce program that counts the words in the input files.
 ```
+The source code of these sample code are in this path: `hadoop-0.20.2/src/examples/org/apache/hadoop/examples`.
+
 We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-0.20.2-examples.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
 
 Here are some Hadooop command:

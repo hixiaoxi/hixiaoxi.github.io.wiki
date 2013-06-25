@@ -1,11 +1,4 @@
-
-
-`hadoop-1.1.2` and `hbase-0.94.8`
-
-
-除非运行在实现了持久化同步(sync)的HDFS上,HBase 将丢失所有数据。 Hadoop 0.20.2, Hadoop 0.20.203.0,及 Hadoop 0.20.204.0 不具有上述特性。当前Hadoop仅在Hadoop 0.20.205.x 或更高版本--包含hadoop 1.0.0 --具有持久化sync. Sync 必须显式开启。即 dfs.support.append 同时在客户端和服务器端设为真,客户端: hbase-site.xml ,服务器端: hdfs- site.xml
-
-
+Before you install Hadoop in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop, HBase, and Hive. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version 0.20.205.x or higher version, including Hadoop 1.0.0. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	HBase-0.92.x	HBase-0.94.x	HBase-0.95
 Hadoop-0.20.205	S	X	X
@@ -19,15 +12,11 @@ Hadoop-2.x 	X	S	S
 [a] HBase requires hadoop 1.0.3 at a minimum; 
 there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.
 ```
+Before you install Hadoop on your Cluster, you need make sure that:
 
+    1. You have Java and the latest JDK on your Cluster system.
 
-Before you run Hadoop program on a big cluster of computers, it is helpful to debug and test the Hadoop program locally. Here are the steps for installing Hadoop on Mac OS X (10.8). Because there are so many compatibility problems between `Hadoop` and `Eclipse` by using `Homwbrew` to install `Hadoop` automatically, we will download and install `Hadoop` manually instead of using `Homebrew`. We will use `hadoop-0.20.2` and `eclipse-SDK-3.7.2-macosx-cocoa-x86_64` in this tutorial.
-
-Before you install Hadoop on your Mac, you need make sure that:
-
-    1. You have Java and the latest JDK on your OS X system.
-
-    2. You have ssh on your OS X system.
+    2. You have ssh on your Cluster system.
 
 ## Step 1: Enable SSH to localhost
 ### Step 1.1: Remote Login

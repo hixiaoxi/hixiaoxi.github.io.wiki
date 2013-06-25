@@ -168,15 +168,17 @@ In file `slaves`, you need to indict the slaves node. The default value is local
 ```
 
 ## Step 4: Format, Start, and Test
-This is the final step to install installing Hadoop on Mac OS X (10.8)
+This is the final step to install installing Hadoop on Cluster
 ### Step 4.1: Format
-Hadoop need Hadoop Distributed File System (HDFS) to store data. So we need to format part of our disk into HDFS before running Hadoop. Change directory to `hadoop-0.20.2/bin`, then Use this command to format: `./hadoop namenode -format`.
+Hadoop need Hadoop Distributed File System (HDFS) to store data. So we need to format part of our disk into HDFS before running Hadoop. In your master node, change directory to `hadoop-1.1.2/bin`, then use this command to format: `./hadoop namenode -format`.
 
 ### Step 4.2: Start
-Then at the same directory `hadoop-0.20.2/bin`, you need start the Hadoop by this command: `./start-all.sh `. After `./start-all.sh` command, you can check if everything goes well by this command `ps ax | grep hadoop | wc -l`. The expected output is 6. You can also check by access [NameNode](http://localhost:50070/dfshealth.jsp) `http://localhost:50070/dfshealth.jsp` and [Hadoop Map/Reduce Administration](http://localhost:50030/jobtracker.jsp) `http://localhost:50030/jobtracker.jsp`. If both `NameNode` and `Hadoop Map/Reduce Administration` can give you the running information of Hadoop, then everything works well. You can test by running sample program now.
+Then at the same directory `hadoop-1.1.2/bin`, you need start the Hadoop by this command: `./start-all.sh `.  You can also check by access [NameNode](http://129.105.126.130:50070/dfshealth.jsp) `http://129.105.126.130:50070/dfshealth.jsp` and [Hadoop Map/Reduce Administration](http://129.105.126.130:50030/jobtracker.jsp) `http://129.105.126.130:50030/jobtracker.jsp`. (Modify the IP `129.105.126.130` to your master node's IP.) If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp`.
+
+If both `NameNode` and `Hadoop Map/Reduce Administration` can give you the running information of Hadoop, then everything works well. You can test by running sample program now.
 
 ### Step 4.3: Test
-At the directory `hadoop-0.20.2`, you can use this command to check every sample MapReduce program and their description: `bin/hadoop jar hadoop-0.20.2-examples.jar`.
+In the master node, at the directory `hadoop-1.1.2`, you can use this command to check every sample MapReduce program and their description: `bin/hadoop jar hadoop-examples-1.1.2.jar`.
 
 You will get the output which is similar to the following output:
 ```
@@ -201,9 +203,15 @@ Valid program names are:
   teravalidate: Checking results of terasort
   wordcount: A map/reduce program that counts the words in the input files.
 ```
-The source code of these sample code are in this path: `hadoop-0.20.2/src/examples/org/apache/hadoop/examples`.
+The source code of these sample code are in this path: `hadoop-1.1.2/src/examples/org/apache/hadoop/examples`.
 
 We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-0.20.2-examples.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
+
+Here are some basic test for distributed Hadoop and Hadoop in single node:
+```
+Sample	     DataSize	  Single Node 	  Four Nodes
+WordCount	1G	  161 seconds	  122 seconds
+```
 
 Here are some Hadooop command:
 
@@ -212,7 +220,7 @@ Here are some Hadooop command:
 `bin/hadoop dfs -put input myDir`: put input (folder or files) in myDir on dfs 
 
 
-Enjoy Hadoop at Mac OS X system.
+Enjoy Hadoop at you Cluster.
 
 
 

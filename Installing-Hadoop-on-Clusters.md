@@ -152,10 +152,20 @@ You need to make your `mapred-site.xml` similar to the following configuration:
 ### Step 3.5: Configuring masters
 The path of this file is: `hadoop-1.1.2/conf/masters`.
 
-In `masters`, you need to indict the the master node. The default value is localhost, you may want to change it into the IP of your master node. For this tutorial, the IP of the master node is `129.105.126.130`. So we change the `localhost` to `129.105.126.130`.
+In file `masters`, you need to indict the the master node. The default value is localhost, you may want to change it into the IP of your master node. For this tutorial, the IP of the master node is `129.105.126.130`. So we change the `localhost` to `129.105.126.130`. You need to make your `master` file similar to the following configuration:
+```
+129.105.126.130
+```
 
 ### Step 3.6: Configuring slaves
 The path of this file is: `hadoop-1.1.2/conf/slaves`.
+In file `slaves`, you need to indict the slaves node. The default value is localhost, you may want to change it into the IP of your slaves node. For this tutorial, there are four slave nodes. You need to make your `slaves` file similar to the following configuration:
+```
+129.105.126.131
+129.105.126.132
+129.105.126.133
+129.105.126.134
+```
 
 ## Step 4: Format, Start, and Test
 This is the final step to install installing Hadoop on Mac OS X (10.8)

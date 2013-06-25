@@ -9,7 +9,7 @@ Hadoop-1.1.x 	            NT	            S	            S
 Hadoop-0.23.x 	            X	            S	            NT
 Hadoop-2.x 	            X	            S	            S
 
-[a] HBase requires hadoop 1.0.3 at a minimum; 
+[a] HBase requires hadoop 1.0.3 at a minimum;
 there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.
 ```
 Before you install Hadoop on your Cluster, you need make sure that:
@@ -17,6 +17,9 @@ Before you install Hadoop on your Cluster, you need make sure that:
     1. You have Java and the latest JDK on your Cluster system.
 
     2. You have ssh on your Cluster system.
+
+In this tutorial, we will build a cluster with one master node and four slaves nodes.
+
 
 ## Step 1: Enable SSH to localhost
 ### Step 1.1: SSH localhost
@@ -27,6 +30,9 @@ We will use the following two commands to enable ssh localhost without password:
 `$:~ cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
 
 (Use the default path $HOME/.ssh/id_rsa.pub, directly click **enter** after the first command)
+
+Then you can cat the the id_rsa.pub into slaves' authorized_keys.
+
 
 ## Step 2: Downloading and Installing Hadoop
 ### Step 2.1: Downloading Hadoop

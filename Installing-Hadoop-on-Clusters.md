@@ -1,13 +1,13 @@
 Before you install Hadoop in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop, HBase, and Hive. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version 0.20.205.x or higher version, including Hadoop 1.0.0. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
 ```
- 	HBase-0.92.x	HBase-0.94.x	HBase-0.95
-Hadoop-0.20.205	S	X	X
-Hadoop-0.22.x 	S	X	X
-Hadoop-1.0.0-1.0.2[a] 	S	S	X
-Hadoop-1.0.3+	S	S	S
-Hadoop-1.1.x 	NT	S	S
-Hadoop-0.23.x 	X	S	NT
-Hadoop-2.x 	X	S	S
+ 	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
+Hadoop-0.20.205	            S               X               X
+Hadoop-0.22.x 	            S               X               X
+Hadoop-1.0.0-1.0.2[a] 	    S	            S	            X
+Hadoop-1.0.3+	            S               S               S
+Hadoop-1.1.x 	            NT	            S	            S
+Hadoop-0.23.x 	            X	            S	            NT
+Hadoop-2.x 	            X	            S	            S
 
 [a] HBase requires hadoop 1.0.3 at a minimum; 
 there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.

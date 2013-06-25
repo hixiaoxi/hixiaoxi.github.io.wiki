@@ -1,4 +1,4 @@
-Before you install Hadoop in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop, HBase, and Hive. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version 0.20.205.x or higher version, including Hadoop 1.0.0. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
+Before you install Hadoop in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop, HBase, and Hive. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
 Hadoop-0.20.205	            S               X               X
@@ -18,12 +18,24 @@ Before you install Hadoop on your Cluster, you need make sure that:
 
     2. You have ssh on your Cluster system.
 
-In this tutorial, we will build a cluster with one master node and four slaves nodes.
+In this tutorial, we will build a cluster with one master node and four slave nodes.
+Master Node: 
+```
+10.1.1.130 priv-social3
+```
+Slave Nodes:
+```
+10.1.1.131 priv-social4
+10.1.1.132 priv-social5
+10.1.1.133 priv-social6
+10.1.1.134 priv-social7
+```
+
 
 
 ## Step 1: Enable SSH to localhost
 ### Step 1.1: SSH localhost
-We will use the following two commands to enable ssh localhost without password:
+We will use the following two commands to enable ssh localhost without password in `social3`:
 
 `$:~ ssh-keygen -t rsa -P ""`
 
@@ -31,17 +43,21 @@ We will use the following two commands to enable ssh localhost without password:
 
 (Use the default path $HOME/.ssh/id_rsa.pub, directly click **enter** after the first command)
 
-Then you can cat the the id_rsa.pub into slaves' authorized_keys.
-
+Then you can cat the the id_rsa.pub into slaves' authorized_keys. Take `social4` as example, suppose that your user name is `user`, you can use the following two commands in `social3` to cat the id_rsa.pub of `social3` to `social4`: 
+```
+scp id_rsa.pub user@10.1.1.131:.
+cat id_rsa.pub >> .ssh/authorized_keys
+```
+You need to login `social4`'s user directory between the first command and the second command.
 
 ## Step 2: Downloading and Installing Hadoop
 ### Step 2.1: Downloading Hadoop
-You can use this [link](http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) (http://archive.apache.org/dist/hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz) to download Hadoop-0.20.2.
+You can use this [link](http://apache.osuosl.org/hadoop/common/stable/hadoop-1.1.2.tar.gz) (http://apache.osuosl.org/hadoop/common/stable/hadoop-1.1.2.tar.gz) to download `Hadoop-1.1.2`.
 
 ### Step 2.2: Installing Hadoop
-Unpack the `hadoop-0.20.2.tar.gz` in any directory you want, I put it in /usr/local/. Use the following command for unpacking:`tar -xzvf hadoop-0.20.2.tar.gz`.
+Unpack the `hadoop-1.1.2.tar.gz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf hadoop-1.1.2.tar.gz`.
 
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your Mac OS X is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user hadoop-0.20.2`.
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user hadoop-1.1.2`.
 
 ## Step 3: Configuring Hadoop
 There are four files that you need edit in this step.

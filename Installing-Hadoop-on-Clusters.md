@@ -211,6 +211,8 @@ Here are some basic test for distributed Hadoop and Hadoop in single node:
 ```
 Sample	     DataSize	  Single Node 	  Four Nodes
 WordCount	1G	  161 seconds	  122 seconds
+                                          392 seconds
+                                          570 seconds
 ```
 
 Here are some Hadooop command:

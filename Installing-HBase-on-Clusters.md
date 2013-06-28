@@ -1,4 +1,4 @@
-Before you install HBase in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop and HBase. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
+Before you install HBase in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop and HBase. According to The Apache HBase™ Reference Guide, **"Selecting a Hadoop version is critical for your HBase deployment"**. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
 Hadoop-0.20.205	            S               X               X
@@ -18,6 +18,8 @@ Before you install HBase on your Cluster, you need make sure that:
 
     2. You have ssh on your Cluster system.
 
+    3. You have Hadoop running on your Cluster system.
+
 In this tutorial, we will build a cluster with one master node and four slave nodes.
 Master Node: 
 ```
@@ -28,21 +30,7 @@ Slave Nodes:
 129.105.126.131 priv-social4
 129.105.126.132 priv-social5
 129.105.126.133 priv-social6
-129.105.126.134 priv-social7
 ```
-
-
-
-
-Apache `HBase` is the `Hadoop` database, a distributed, scalable, big data store. This wiki page is the steps for installing `HBase` on `Mac OS X (10.8)`. There are compatibility problems between `Hadoop` and `HBase`. So you may need a compatible version for both `Hadoop` and `HBase`. According to The Apache HBase™ Reference Guide, **"Selecting a Hadoop version is critical for your HBase deployment"**. We will use `hadoop-0.20.2` and `hbase-0.94.8` in this tutorial. These two versions are compatible on my Mac OS system.
-
-Before you install `HBase` on your Mac, you need make sure that:
-
-    1. You have Java and the latest JDK on your OS X system.
-
-    2. You have ssh on your OS X system.
-
-    3. You have Hadoop running on your OS X system.
 
 ## Step 1: Downloading and Installing HBase
 

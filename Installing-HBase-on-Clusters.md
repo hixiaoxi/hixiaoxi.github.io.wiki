@@ -89,7 +89,7 @@ You need to make your `hbase-site.xml` similar to the following configuration:
     <property>
         <name>hbase.zookeeper.property.dataDir</name>
         <value>/tmp/xiling/hdfs/zookeeper</value>
-        <description>Property from ZooKeeper's config zoo.cfg. The directory where the snapshot is stored.</        description>
+        <description>Property from ZooKeeper's config zoo.cfg. The directory where the snapshot is stored.</description>
     </property>
 </configuration>
 ```

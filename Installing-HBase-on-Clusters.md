@@ -25,18 +25,18 @@ Master Node:
 ```
 129.105.126.130 priv-social3
 ```
-Slave Nodes: (**Note: the slave nodes should be odd number, please refer the reason in the following part `How many ZooKeepers should I run?`** )
+Slave Nodes: **Note: the slave nodes should be odd number, please refer the reason in the following part `How many ZooKeepers should I run?`**
 ```
 129.105.126.131 priv-social4
 129.105.126.132 priv-social5
 129.105.126.133 priv-social6
 ```
 
-```
-How many ZooKeepers should I run?
+
+`How many ZooKeepers should I run?`
 
 You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer. 
-```
+
 
 
 ## Step 1: Downloading and Installing HBase

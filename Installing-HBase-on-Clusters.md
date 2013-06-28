@@ -25,28 +25,25 @@ Master Node:
 ```
 129.105.126.130 priv-social3
 ```
-Slave Nodes: **Note: the slave nodes should be odd number, please refer the reason in the following part `How many ZooKeepers should I run?`**
+Slave Nodes: 
 ```
 129.105.126.131 priv-social4
 129.105.126.132 priv-social5
 129.105.126.133 priv-social6
 ```
 
-
-`How many ZooKeepers should I run?`
+**Note: the slave nodes should be odd number, please refer the reason in the following part `How many ZooKeepers should I run?`**
 
 You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer. 
-
-
 
 ## Step 1: Downloading and Installing HBase
 
 ###Step 1.1: Downloading HBase
 You can use this [link](http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) (http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) to download `hbase-0.94.8`.
 ###Step 1.2: Installing HBase
-Unpack the `hbase-0.94.8.tar.gz` in any directory you want, I put it in `/usr/local/`. Use the following command for unpacking: `tar -xzvf hbase-0.94.8.tar.gz`.
+Unpack the `hbase-0.94.8.tar.gz` in any directory you want, I put it in `/tmp`. Use the following command for unpacking: `tar -xzvf hbase-0.94.8.tar.gz`.
 
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your Mac OS X is `user`, you can use the following command to give yourself the ownership of the directory: `chown -R user:user hadoop-0.20.2`.
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your cluster is `user`, you can use the following command to give yourself the ownership of the directory: `chown -R user:user hbase-094.8`.
 ## Step 2: Configuring HBase
 There are three steps for configuring HBase.
 ###Step 2.1: Configuring hbase-env.sh
@@ -54,15 +51,19 @@ The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`
 
 You need to modify the `JAVA_HOME` path first at line 29. Uncomment the export `JAVA_HOME` line (line 29) and set it to: `export JAVA_HOME=/Library/Java/Home`.
 
-Then you need to modify the `HBASE_CLASSPATH` path first at line 32. Uncomment the export `HBASE_CLASSPATH` line (line 32) and set it to: `export HBASE_CLASSPATH=/usr/local/hadoop-0.20.2/conf`. Note: this path `/usr/local/hadoop-0.20.2/conf` indicts your conf folder of your Hadoop.
+Then you need to modify the `HBASE_CLASSPATH` path first at line 32. Uncomment the export `HBASE_CLASSPATH` line (line 32) and set it to: `export HBASE_CLASSPATH=/usr/local/hadoop-1.1.2/conf`. Note: this path `/usr/local/hadoop-1.1.2/conf` indicts your conf folder of your Hadoop, you need to modify it according to your Hadoop path in your Cluster.
 
-At last, you need modify the `HADOOP_HEAPSIZE` at line 35. Uncomment the export HADOOP_HEAPSIZE line (line 35) and set it to: `export HBASE_HEAPSIZE=1000`.
+At last, you need modify the `HABASE_HEAPSIZE` at line 35. Uncomment the export HABASE_HEAPSIZE line (line 35) and set it to: `export HBASE_HEAPSIZE=1000`.
 
 ###Step 2.2: Configuring hbase-site.xml
 
 The path of this file is: `hbase-0.94.8/conf/hbase-site.xml`.
 
-In `hbase-site.xml`, you should set `hbase.rootdir` (root directory) for HBase. You should set this directory to some folder in your HDFS. You should also set `hbase.master` for HBase. Which you may need in your program to do `HBase` operations, such as input path or output path.
+In `hbase-site.xml`, you should set `hbase.rootdir` (root directory) for HBase. You should set this directory to some folder in your HDFS. You should also set `hbase.master` for HBase which you may need in your program to do `HBase` operations, such as input path or output path.
+
+There are still two more configurations in `hbase-site.xml`: `hbase.zookeeper.quorum`, `hbase.zookeeper.property.dataDir`.
+
+`hbase.zookeeper.quorum` indicts the slave node for hbase, and the number of slave should be odd number. `hbase.zookeeper.property.dataDir` is the data dictionary of zookeeper. 
 
 You need to make your `hbase-site.xml` similar to the following configuration: 
 
@@ -70,7 +71,7 @@ You need to make your `hbase-site.xml` similar to the following configuration:
 <configuration>
     <property>
         <name>hbase.rootdir</name>
-        <value>hdfs://localhost:9000/hbase</value>
+        <value>hdfs://129.105.126.130:9000/hbase</value>
     </property>
     <property>
         <name>hbase.cluster.distributed</name>
@@ -78,8 +79,17 @@ You need to make your `hbase-site.xml` similar to the following configuration:
     </property>
     <property>
         <name>hbase.master</name>
-        <value>localhost:60000</value>
+        <value>129.105.126.130:60000</value>
         <description>The host and port that the HBase master runs at.</description>
+    </property>
+    <property>
+        <name>hbase.zookeeper.quorum</name>
+        <value>129.105.126.131,129.105.126.132,129.105.126.133</value>
+    </property>
+    <property>
+        <name>hbase.zookeeper.property.dataDir</name>
+        <value>/tmp/xiling/hdfs/zookeeper</value>
+        <description>Property from ZooKeeper's config zoo.cfg. The directory where the snapshot is stored.</        description>
     </property>
 </configuration>
 ```

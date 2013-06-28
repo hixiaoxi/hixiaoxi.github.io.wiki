@@ -32,9 +32,11 @@ Slave Nodes:
 129.105.126.133 priv-social6
 ```
 
-**Note: the slave nodes should be odd number, please refer the reason in the following part `How many ZooKeepers should I run?`**
+**The slave nodes should be odd number, please refer the reason in the following part, which is quoted from [The Apache HBase™ Reference Guide ](http://hbase.apache.org/book.html):**
 
-You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer. 
+**How many ZooKeepers should I run?**
+
+You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer.
 
 ## Step 1: Downloading and Installing HBase
 
@@ -96,8 +98,17 @@ You need to make your `hbase-site.xml` similar to the following configuration:
 
 You may need to make folder for HBase in HDFS. As in `hbase-site.xml` my (above) `hbase.rootdir` is `hdfs://localhost:9000/hbase`, I need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
 
-###Step 2.3: Replacing Hadoop Core Jar File
-As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-*-core.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`. If they are not the same, you need to replace the `hadoop-*-core.jar` in `hbase-0.94.8/lib` with `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`.
+###Step 2.3: Configuring regionservers
+The path of this file is: `hbase-0.94.8/conf/regionservers`.
+
+In file `regionservers`, you need to indict the slaves node of HBase. The default value is localhost, you may want to change it into the IP of your slaves node of HBase. For this tutorial, there are `three` slave nodes. (Slave nodes must be `odd number`.) You need to make your `slaves` file similar to the following configuration:
+```
+129.105.126.131
+129.105.126.132
+129.105.126.133
+```
+###Step 2.4: Replacing Hadoop Core Jar File
+As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-core-*.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-core-*.jar` in `hadoop-1.1.2`. If they are not the same, you need to replace the `hadoop-core-*.jar` in `hbase-0.94.8/lib` with `hadoop-core-*.jar` in `hadoop-1.1.2`.
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start

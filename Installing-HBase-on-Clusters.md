@@ -112,12 +112,14 @@ As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the versi
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start
-Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://localhost:50070/dfshealth.jsp) to check the status of Hadoop: `http://localhost:50070/dfshealth.jsp`.
+Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.**
 
-At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://localhost:60010/master-status) to check the status of HBase: `http://localhost:60010/master-status`. If you get the information page about HBase, your HBase is working now.
+At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
+
+If you get the information page about Hadoop and HBase, your Hadoop and HBase is working now.
 
 ###Step 3.2: Test
-At the directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
+At master node's or any slave node's directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
 
 ```
 HBase Shell; enter 'help<RETURN>' for list of supported commands.
@@ -173,5 +175,5 @@ ROW                            COLUMN+CELL
  ug                            column=f1:, timestamp=1371673303869, value=value4                                    
 5 row(s) in 0.2540 seconds
 ```
-Enjoy HBase at Mac OS X system.
+Enjoy HBase at Cluster.
 

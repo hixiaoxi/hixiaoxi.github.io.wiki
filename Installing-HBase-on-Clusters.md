@@ -96,7 +96,7 @@ You need to make your `hbase-site.xml` similar to the following configuration:
 </configuration>
 ```
 
-You may need to make folder for HBase in HDFS. As in `hbase-site.xml` my (above) `hbase.rootdir` is `hdfs://localhost:9000/hbase`, I need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
+You may need to make folder for HBase in HDFS. As in the above `hbase-site.xml`, `hbase.rootdir` is set to `hdfs://localhost:9000/hbase`, you need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
 
 ###Step 2.3: Configuring regionservers
 The path of this file is: `hbase-0.94.8/conf/regionservers`.

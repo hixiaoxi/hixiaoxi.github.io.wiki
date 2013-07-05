@@ -3,9 +3,9 @@ Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of
     The YCSB Client, an extensible workload generator
     The Core workloads, a set of workload scenarios to be executed by the generator
 
-In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Hadoop` and `HBase`.
+In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Hadoop` and `HBase`. 
 
-As the compatible problem among `Hadoop`, `HBase` and `YCSB`, we need to use `hadoop-1.1.2` and `hbase-0.94.7`. The following table is the compatibility table for Hadoop and HBase.
+As the compatible problems among `Hadoop`, `HBase` and `YCSB`, we need to use `hadoop-1.1.2` and `hbase-0.94.7`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
 Hadoop-0.20.205	            S               X               X
@@ -52,7 +52,9 @@ You can run a ZooKeeper ensemble that comprises 1 node only but in production it
 ## Step 1: Downloading YCSB
 
 ###Step 1.1: Downloading YCSB
-You need use `git` command to clone the source code of YCSB to your cluster: 
+There are two methods to download YCSB, the first one is to use wget to get `ycsb-0.1.4` which is the latest release version of YCSB. But this latest release version of YCSB is released one year ago, there are many compatible problems among `Hadoop`, `HBase` and `ycsb-0.1.4`. If you use the released `ycsb-0.1.4`, you may get such a error when you test `HBase` via `YCSB`: `Not a host:port pair;`. So the first method does NOT work now.
+
+You have to use the second method, `git` command, to clone the source code of YCSB to your cluster: 
 ```
 git clone git://github.com/brianfrankcooper/YCSB.git
 ```

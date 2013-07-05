@@ -177,6 +177,20 @@ In the folder `YCSB`, you can use this command to test HBase: `./bin/ycsb load h
 
 In the above command, `columnfamily` is the column name of your `usertable`, `workloads/workloada` is the default workload configuration file. It gives the operation count and read/write ratio.
 
+If you run the default `workloada`, you will get some output which is similar with the following output:
+```
+...
+[OVERALL], RunTime(ms), 1169.0
+[OVERALL], Throughput(ops/sec), 855.4319931565441
+[UPDATE], Operations, 1
+[UPDATE], AverageLatency(us), 340304.0
+[UPDATE], MinLatency(us), 340304
+[UPDATE], MaxLatency(us), 340304
+[UPDATE], 95thPercentileLatency(ms), 340
+[UPDATE], 99thPercentileLatency(ms), 340
+...
+```
+
 There are six default workload configuration files in folder `YCSB/wordloads`. Please refer this [link](https://github.com/hixiaoxi/YCSB/wiki/Core-Workloads) (https://github.com/hixiaoxi/YCSB/wiki/Core-Workloads) about the details of these six default workload configuration files.
 
 Enjoy YCSB at Cluster.

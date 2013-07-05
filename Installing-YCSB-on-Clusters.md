@@ -1,3 +1,11 @@
+Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of workloads for evaluating the performance of different “key-value” and “cloud” serving stores. The project comprises two things:
+
+    The YCSB Client, an extensible workload generator
+    The Core workloads, a set of workload scenarios to be executed by the generator
+
+In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to our `Hadoop` and `HBase`.
+
+
 Before you install HBase in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop and HBase. According to The Apache HBase™ Reference Guide, **"Selecting a Hadoop version is critical for your HBase deployment"**. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	               HBase-0.92.x	HBase-0.94.x	HBase-0.95

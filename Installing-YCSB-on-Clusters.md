@@ -31,6 +31,7 @@ Before you install YCSB on your Cluster, you need make sure that:
 
 
 In this tutorial, we have already built a cluster with one master node and three slave nodes.
+
 Master Node: 
 ```
 129.105.126.130 priv-social3
@@ -87,16 +88,72 @@ The path for `hbase-site.xml` in `hbase-0.94.7` is : `hbase-0.94.7/conf/hbase-si
 
 After replacing `hbase-site.xml`, you are ready to install YCSB.
 
-## Step 3: Configurating YCSB
-## Step 4: Start, and Test
-###Step 4.1: Start
-Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.**
+## Step 3: Installing YCSB
+In the folder `YCSB`, you need simply run this command to install `YCSB`: `mvn clean package`. You will get the some output which is similar with following output:
+```
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building YCSB Release Distribution Builder 0.1.4
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.4.1:clean (default-clean) @ ycsb ---
+[INFO] Deleting /tmp/xiling/YCSB/distribution/target
+[INFO] 
+[INFO] --- maven-checkstyle-plugin:2.6:checkstyle (validate) @ ycsb ---
+[INFO] 
+[INFO] --- maven-assembly-plugin:2.2.1:single (default) @ ycsb ---
+[INFO] Reading assembly descriptor: src/main/assembly/distribution.xml
+[INFO] Processing sources for module project: com.yahoo.ycsb:core:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:cassandra-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:hbase-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:hypertable-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:dynamodb-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:infinispan-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:jdbc-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:mapkeeper-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:mongodb-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:orientdb-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:redis-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:voldemort-binding:jar:0.1.4
+[INFO] Processing sources for module project: com.yahoo.ycsb:ycsb:pom:0.1.4
+[INFO] Building tar : /tmp/xiling/YCSB/distribution/target/ycsb-0.1.4.tar.gz
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] YCSB Root ......................................... SUCCESS [1.660s]
+[INFO] Core YCSB ......................................... SUCCESS [6.710s]
+[INFO] Cassandra DB Binding .............................. SUCCESS [6.861s]
+[INFO] HBase DB Binding .................................. SUCCESS [14.479s]
+[INFO] Hypertable DB Binding ............................. SUCCESS [3.440s]
+[INFO] DynamoDB DB Binding ............................... SUCCESS [4.128s]
+[INFO] Infinispan DB Binding ............................. SUCCESS [14.112s]
+[INFO] JDBC DB Binding ................................... SUCCESS [3.382s]
+[INFO] Mapkeeper DB Binding .............................. SUCCESS [2.673s]
+[INFO] Mongo DB Binding .................................. SUCCESS [2.201s]
+[INFO] OrientDB Binding .................................. SUCCESS [2.529s]
+[INFO] Redis DB Binding .................................. SUCCESS [2.212s]
+[INFO] Voldemort DB Binding .............................. SUCCESS [2.455s]
+[INFO] YCSB Release Distribution Builder ................. SUCCESS [11.115s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 1:18.142s
+[INFO] Finished at: Fri Jul 05 15:44:36 CDT 2013
+[INFO] Final Memory: 85M/396M
+[INFO] ------------------------------------------------------------------------
+```
 
-At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
+## Step 4: Testing HBase via YCSB
+###Step 4.1: Starting
+Before you test `HBase` via `YCSB`, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.** 
+
+You also need to make sure `HBase` has been already started. You can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
 
 If you get the information page about Hadoop and HBase, your Hadoop and HBase is working now.
 
-###Step 4.2: Test
+###Step 4.2: Creating usertable
+Before you running any HBase test via YCSB, you need create the default `usertable`.
+
 At master node's or any slave node's directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
 
 ```
@@ -106,52 +163,21 @@ Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
 
 hbase(main):001:0>
 ```
-You can use this command to check the status of HBase: `status`.
+Then you can use this command to create `usertable` of HBase: `create 'usertable', 'family'`.
 
 ```
 HBase Shell; enter 'help<RETURN>' for list of supported commands.
 Type "exit<RETURN>" to leave the HBase Shell
 Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
 
-hbase(main):001:0> status
-2 servers, 0 dead, 2.0000 average load
+hbase(main):001:0> create 'usertable', 'family'
 ```
+###Step 4.3: Testing HBase
+In the folder `YCSB`, you can use this command to test HBase: `./bin/ycsb load hbase -P workloads/workloada -p columnfamily=family`.
 
-You can use this command to create tables in HBase: `create 't1', 'f1'`. `t1` is the name of table, 'f1' is the name of column.
+In the above command, `columnfamily` is the column name of your `usertable`, `workloads/workloada` is the default workload configuration file. It gives the operation count and read/write ratio.
 
-```
-hbase(main):001:0> create 't1', 'f1'
-0 row(s) in 7.0830 seconds
-```
+There are six default workload configuration files in folder `YCSB/wordloads`. Please refer this [link](https://github.com/hixiaoxi/YCSB/wiki/Core-Workloads) (https://github.com/hixiaoxi/YCSB/wiki/Core-Workloads) about the details of these six default workload configuration files.
 
-You can use this command to insert data to table in HBase: `put 't1', 'r1', 'f1', 'bar'`. `t1` is the name of table, 'r1' is the name of row, 'f1' is the name of column. Table name and column name must be the same with what you created before. In this example, I use this command 'create 't1', 'f1'`. So I should use 't1' and 'f1' in the insert command.
-
-```
-hbase(main):002:0> put 't1', 'r1', 'f1', 'bar'
-0 row(s) in 1.1590 seconds
-```
-
-You can use this command to show all tables in HBase: `list`. 
-
-```
-hbase(main):013:0> list
-TABLE                                                                                                         
-t1                                                                                                         
-t2                                                                                                            
-2 row(s) in 0.0460 seconds
-```
-
-You can use this command to show all rows in a particular table: `scan 't1'`.
-
-```
-hbase(main):004:0> scan 't1'
-ROW                            COLUMN+CELL                                                                          
- r1                            column=f1:, timestamp=1371667797701, value=bar                                       
- r2                            column=f1:, timestamp=1371669866989, value=foo                                       
- r3                            column=f1:, timestamp=1371669881657, value=hello                                     
- r4                            column=f1:, timestamp=1371673293218, value=value4                                    
- ug                            column=f1:, timestamp=1371673303869, value=value4                                    
-5 row(s) in 0.2540 seconds
-```
-Enjoy HBase at Cluster.
+Enjoy YCSB at Cluster.
 

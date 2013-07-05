@@ -57,83 +57,46 @@ git clone git://github.com/brianfrankcooper/YCSB.git
 ```
 Then you will get all source code of YCSB in a folder named `YCSB`.
 
-## Step 2: Installing YCSB
+## Step 2: Configurating YCSB
 Before you run command `mvn clean package` to install YCSB at the your folder `YCSB`, you need to modify the configuration file `pom.xml` to guarantee the correctness.
 
 The path of this `pom.xml` is `YCSB/pom.xml`.
 
-There are three steps for configuring HBase.
-###Step 2.1: Configuring hbase-env.sh
-The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`
+###Step 2.1: HBase version
+First, you need to modify this file to indict which version HBase you use. As we use `hbase-0.94.7`, we need to change line 47 to `<hbase.version>0.94.7</hbase.version>`.
 
-You need to modify the `JAVA_HOME` path first at line 29. Uncomment the export `JAVA_HOME` line (line 29) and set it to: `export JAVA_HOME=/Library/Java/Home`.
+###Step 2.2: slf4j version
 
-Then you need to modify the `HBASE_CLASSPATH` path first at line 32. Uncomment the export `HBASE_CLASSPATH` line (line 32) and set it to: `export HBASE_CLASSPATH=/usr/local/hadoop-1.1.2/conf`. Note: this path `/usr/local/hadoop-1.1.2/conf` indicts your conf folder of your Hadoop, you need to modify it according to your Hadoop path in your Cluster.
-
-At last, you need modify the `HABASE_HEAPSIZE` at line 35. Uncomment the export HABASE_HEAPSIZE line (line 35) and set it to: `export HBASE_HEAPSIZE=1000`.
-
-###Step 2.2: Configuring hbase-site.xml
-
-The path of this file is: `hbase-0.94.8/conf/hbase-site.xml`.
-
-In `hbase-site.xml`, you should set `hbase.rootdir` (root directory) for HBase. You should set this directory to some folder in your HDFS. You should also set `hbase.master` for HBase which you may need in your program to do `HBase` operations, such as input path or output path.
-
-There are still two more configurations in `hbase-site.xml`: `hbase.zookeeper.quorum`, `hbase.zookeeper.property.dataDir`.
-
-`hbase.zookeeper.quorum` indicts the slave node for hbase, and the number of slave should be odd number. `hbase.zookeeper.property.dataDir` is the data dictionary of zookeeper. 
-
-You need to make your `hbase-site.xml` similar to the following configuration: 
-
+You need to modify the slf4j version to avoid issue with SLF4J binding. This issue will have the following error:
 ```
-<configuration>
-    <property>
-        <name>hbase.rootdir</name>
-        <value>hdfs://129.105.126.130:9000/hbase</value>
-    </property>
-    <property>
-        <name>hbase.cluster.distributed</name>
-        <value>true</value>
-    </property>
-    <property>
-        <name>hbase.master</name>
-        <value>129.105.126.130:60000</value>
-        <description>The host and port that the HBase master runs at.</description>
-    </property>
-    <property>
-        <name>hbase.zookeeper.quorum</name>
-        <value>129.105.126.131,129.105.126.132,129.105.126.133</value>
-    </property>
-    <property>
-        <name>hbase.zookeeper.property.dataDir</name>
-        <value>/tmp/xiling/hdfs/zookeeper</value>
-        <description>Property from ZooKeeper's config zoo.cfg. The directory where the snapshot is stored.</description>
-    </property>
-</configuration>
+SLF4J: slf4j-api 1.6.x (or later) is incompatible with this binding.
+SLF4J: Your binding is version 1.5.5 or earlier.
+SLF4J: Upgrade your binding to version 1.6.x. or 2.0.x 
+...
 ```
+So you need to change slf4j version to 1.5.5 and you need change line 40 to `<version>1.5.5</version>`.
 
-You may need to make folder for HBase in HDFS. As in the above `hbase-site.xml`, `hbase.rootdir` is set to `hdfs://localhost:9000/hbase`, you need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
+###Step 2.3: Elasticsearch
+However, `slf4j 1.5.5` does NOT support `elasticsearch`. So you need to remove this project `elasticsearch` from `YCSB`. In order to remove `elasticsearch`, you just need to delete line 68 `<module>elasticsearch</module>`. That's all.
 
-###Step 2.3: Configuring regionservers
-The path of this file is: `hbase-0.94.8/conf/regionservers`.
+###Step 2.4: Replacing hbase-site.xml
+You need to replace the default `hbase-site.xml` in `YCSB` with your `hbase-site.xml` in your `hbase-0.94.7`.
 
-In file `regionservers`, you need to indict the slaves node of HBase. The default value is localhost, you may want to change it into the IP of your slaves node of HBase. For this tutorial, there are `three` slave nodes. (Slave nodes must be `odd number`.) You need to make your `slaves` file similar to the following configuration:
-```
-129.105.126.131
-129.105.126.132
-129.105.126.133
-```
-###Step 2.4: Replacing Hadoop Core Jar File
-As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-core-*.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-core-*.jar` in `hadoop-1.1.2`. If they are not the same, you need to replace the `hadoop-core-*.jar` in `hbase-0.94.8/lib` with `hadoop-core-*.jar` in `hadoop-1.1.2`.
+The path for `hbase-site.xml` in `YCSB` is : `YCSB/hbase/src/main/conf/hbase-site.xml`.
+The path for `hbase-site.xml` in `hbase-0.94.7` is : `hbase-0.94.7/conf/hbase-site.xml`.
 
-## Step 3: Start, and Test
-###Step 3.1: Start
+After replacing `hbase-site.xml`, you are ready to install YCSB.
+
+## Step 3: Configurating YCSB
+## Step 4: Start, and Test
+###Step 4.1: Start
 Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.**
 
 At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
 
 If you get the information page about Hadoop and HBase, your Hadoop and HBase is working now.
 
-###Step 3.2: Test
+###Step 4.2: Test
 At master node's or any slave node's directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
 
 ```

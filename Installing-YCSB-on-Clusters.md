@@ -1,7 +1,7 @@
 Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of workloads for evaluating the performance of different `key-value` and `cloud` serving stores. The project comprises two things:
 
-    `The YCSB Client`, an extensible workload generator
-    `The Core workloads`, a set of workload scenarios to be executed by the generator
+    The YCSB Client, an extensible workload generator
+    The Core workloads, a set of workload scenarios to be executed by the generator
 
 In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to our `Hadoop` and `HBase`.
 

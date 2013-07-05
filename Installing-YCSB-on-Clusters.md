@@ -3,7 +3,7 @@ Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of
     The YCSB Client, an extensible workload generator
     The Core workloads, a set of workload scenarios to be executed by the generator
 
-In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to our `Hadoop` and `HBase`.
+In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Hadoop` and `HBase`.
 
 As the compatible problem among `Hadoop`, `HBase` and `YCSB`, we need to use `hadoop-1.1.2` and `hbase-0.94.7`. The following table is the compatibility table for Hadoop and HBase.
 ```
@@ -48,15 +48,20 @@ Slave Nodes:
 
 You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer.
 
-## Step 1: Downloading and Installing HBase
+## Step 1: Downloading YCSB
 
-###Step 1.1: Downloading HBase
-You can use this [link](http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) (http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) to download `hbase-0.94.8`.
-###Step 1.2: Installing HBase
-Unpack the `hbase-0.94.8.tar.gz` in any directory you want, I put it in `/tmp`. Use the following command for unpacking: `tar -xzvf hbase-0.94.8.tar.gz`.
+###Step 1.1: Downloading YCSB
+You need use `git` command to clone the source code of YCSB to your cluster: 
+```
+git clone git://github.com/brianfrankcooper/YCSB.git
+```
+Then you will get all source code of YCSB in a folder named `YCSB`.
 
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your cluster is `user`, you can use the following command to give yourself the ownership of the directory: `chown -R user:user hbase-094.8`.
-## Step 2: Configuring HBase
+## Step 2: Installing YCSB
+Before you run command `mvn clean package` to install YCSB at the your folder `YCSB`, you need to modify the configuration file `pom.xml` to guarantee the correctness.
+
+The path of this `pom.xml` is `YCSB/pom.xml`.
+
 There are three steps for configuring HBase.
 ###Step 2.1: Configuring hbase-env.sh
 The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`

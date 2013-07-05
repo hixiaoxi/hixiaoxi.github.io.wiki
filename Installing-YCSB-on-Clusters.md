@@ -5,8 +5,7 @@ Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of
 
 In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to our `Hadoop` and `HBase`.
 
-
-Before you install HBase in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop and HBase. According to The Apache HBase™ Reference Guide, **"Selecting a Hadoop version is critical for your HBase deployment"**. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
+As the compatible problem among `Hadoop`, `HBase` and `YCSB`, we need to use `hadoop-1.1.2` and `hbase-0.94.7`. The following table is the compatibility table for Hadoop and HBase.
 ```
  	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
 Hadoop-0.20.205	            S               X               X
@@ -20,7 +19,7 @@ Hadoop-2.x 	            X	            S	            S
 [a] HBase requires hadoop 1.0.3 at a minimum;
 there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.
 ```
-Before you install HBase on your Cluster, you need make sure that:
+Before you install YCSB on your Cluster, you need make sure that:
 
     1. You have Java and the latest JDK on your Cluster system.
 
@@ -28,7 +27,10 @@ Before you install HBase on your Cluster, you need make sure that:
 
     3. You have Hadoop running on your Cluster system.
 
-In this tutorial, we will build a cluster with one master node and four slave nodes.
+    4. You have HBase running on your Cluster system.
+
+
+In this tutorial, we have already built a cluster with one master node and three slave nodes.
 Master Node: 
 ```
 129.105.126.130 priv-social3

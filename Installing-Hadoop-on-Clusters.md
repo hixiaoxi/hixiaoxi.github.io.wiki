@@ -166,6 +166,8 @@ In file `slaves`, you need to indict the slaves node. The default value is local
 129.105.126.133
 129.105.126.134
 ```
+### Step 3.7: Sending hadoop-1.1.2 Folder to Slaves
+After all the configurations, you need to send your `hadoop-1.1.2` folder to all `slaves` nodes. And the path of `hadoop-1.1.2` in `slaves` nodes must be the same with the path of `hadoop-1.1.2` in `master` node. 
 
 ## Step 4: Format, Start, and Test
 This is the final step to install installing Hadoop on Cluster

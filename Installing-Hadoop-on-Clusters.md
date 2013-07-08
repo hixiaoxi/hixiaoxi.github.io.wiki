@@ -207,7 +207,7 @@ Valid program names are:
 ```
 The source code of these sample code are in this path: `hadoop-1.1.2/src/examples/org/apache/hadoop/examples`.
 
-We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-0.20.2-examples.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
+We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-examples-1.1.2.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
 
 Here are some basic test for distributed Hadoop and Hadoop in single node:
 ```

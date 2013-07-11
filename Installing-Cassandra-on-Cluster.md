@@ -1,35 +1,25 @@
-Before you install HBase in a big cluster, it is much helpful to ensure the compatibility versions for Hadoop and HBase. According to The Apache HBase™ Reference Guide, **"Selecting a Hadoop version is critical for your HBase deployment"**. HBase need `sync` function to maintain all its data. And in order to use `sync` function, you need to use Hadoop with version `0.20.205.x` or higher version, including `Hadoop 1.0.0`. You must also turn on  `sync` function in order to maintain HBase's data: turn on `dfs.support.append` funtion in hafs-site.xml. In this tutorial, we will use `hadoop-1.1.2` and `hbase-0.94.8`. The following table is the compatibility table for Hadoop and HBase.
-```
- 	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
-Hadoop-0.20.205	            S               X               X
-Hadoop-0.22.x 	            S               X               X
-Hadoop-1.0.0-1.0.2[a] 	    S	            S	            X
-Hadoop-1.0.3+	            S               S               S
-Hadoop-1.1.x 	            NT	            S	            S
-Hadoop-0.23.x 	            X	            S	            NT
-Hadoop-2.x 	            X	            S	            S
-
-[a] HBase requires hadoop 1.0.3 at a minimum;
-there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.
-```
-Before you install HBase on your Cluster, you need make sure that:
+Before you install Cassandra on your Cluster, you need make sure that:
 
     1. You have Java and the latest JDK on your Cluster system.
 
-    2. You have ssh on your Cluster system.
+In this tutorial, we will build a cluster with ten nodes. There is no Master Node and Slave Node in Cassandra. 
 
-    3. You have Hadoop running on your Cluster system.
-
-In this tutorial, we will build a cluster with one master node and four slave nodes.
-Master Node: 
+According to DataStax:
 ```
-129.105.126.130 priv-social3
+Cassandra does not use a master/slave architecture, but instead uses a peer-to-peer implementation, which avoids the pitfalls, latency problems, single point of failure issues, and performance headaches associated with master/slave setups. 
 ```
-Slave Nodes: 
+Our ten nodes in Cluster are:
 ```
-129.105.126.131 priv-social4
-129.105.126.132 priv-social5
-129.105.126.133 priv-social6
+10.1.1.242 priv-social10
+10.1.1.243 priv-social11
+10.1.1.244 priv-social12
+10.1.1.245 priv-social13
+10.1.1.246 priv-social14
+10.1.1.247 priv-social15
+10.1.1.248 priv-social16
+10.1.1.249 priv-social17
+10.1.1.250 priv-social18
+10.1.1.251 priv-social19
 ```
 
 **The slave nodes should be odd number, please refer the reason in the following part, which is quoted from [The Apache HBase™ Reference Guide ](http://hbase.apache.org/book.html):**

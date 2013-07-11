@@ -4,10 +4,9 @@ Before you install Cassandra on your Cluster, you need make sure that:
 
 In this tutorial, we will build a cluster with ten nodes. There is no Master Node and Slave Node in Cassandra. 
 
-According to DataStax:
-```
+**According to DataStax:**
 Cassandra does not use a master/slave architecture, but instead uses a peer-to-peer implementation, which avoids the pitfalls, latency problems, single point of failure issues, and performance headaches associated with master/slave setups. 
-```
+
 Our ten nodes in Cluster are:
 ```
 10.1.1.242 priv-social10
@@ -21,21 +20,14 @@ Our ten nodes in Cluster are:
 10.1.1.250 priv-social18
 10.1.1.251 priv-social19
 ```
+## Step 1: Downloading and Installing Cassandra
 
-**The slave nodes should be odd number, please refer the reason in the following part, which is quoted from [The Apache HBase™ Reference Guide ](http://hbase.apache.org/book.html):**
+###Step 1.1: Downloading Cassandra
+You can use this [link](http://mirror.symnds.com/software/Apache/cassandra/1.2.6/apache-cassandra-1.2.6-bin.tar.gz) (http://mirror.symnds.com/software/Apache/cassandra/1.2.6/apache-cassandra-1.2.6-bin.tar.gz) to download `cassandra-1.2.6`.
+###Step 1.2: Installing Cassandra
+Unpack the `apache-cassandra-1.2.6-bin.tar.gz` in any directory you want, I put it in `/files2/scratch`. Use the following command for unpacking: `tar -xzvf apache-cassandra-1.2.6-bin.tar.gz`.
 
-**How many ZooKeepers should I run?**
-
-You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer.
-
-## Step 1: Downloading and Installing HBase
-
-###Step 1.1: Downloading HBase
-You can use this [link](http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) (http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) to download `hbase-0.94.8`.
-###Step 1.2: Installing HBase
-Unpack the `hbase-0.94.8.tar.gz` in any directory you want, I put it in `/tmp`. Use the following command for unpacking: `tar -xzvf hbase-0.94.8.tar.gz`.
-
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your cluster is `user`, you can use the following command to give yourself the ownership of the directory: `chown -R user:user hbase-094.8`.
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your cluster is `user`, the group of `user` is `usergroup`, you can use the following command to give yourself the ownership of the directory: `chown -R user:usergroup apache-cassandra-1.2.6`.
 ## Step 2: Configuring HBase
 There are three steps for configuring HBase.
 ###Step 2.1: Configuring hbase-env.sh

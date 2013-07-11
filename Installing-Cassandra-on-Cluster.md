@@ -7,7 +7,7 @@ In this tutorial, we will build a cluster with ten nodes. There is no Master Nod
 **According to DataStax:**
 Cassandra does not use a master/slave architecture, but instead uses a peer-to-peer implementation, which avoids the pitfalls, latency problems, single point of failure issues, and performance headaches associated with master/slave setups. 
 
-Our ten nodes in Cluster are:
+We will create a Cassandra cluster with two data centers. Our ten nodes in Cluster are:
 ```
 10.1.1.242 priv-social10
 10.1.1.243 priv-social11
@@ -37,61 +37,34 @@ In the folder `apache-cassandra-1.2.6`, create a new folder for Cassandra's data
 
 Then in the folder `apache-cassandra-1.2.6/cassandra-data`, create three folders: `mkdir data saved_caches commitlog`.
 
-Then we need to set these three folders in `cassandra.yaml` file. `cassandra.yaml`'s path is `/files2/scratch/apache-cassandra-1.2.6/conf`.
+Then we need to set these three folders in `cassandra.yaml` file. The path of this file is `/files2/scratch/apache-cassandra-1.2.6/conf/cassandra.yaml`.
 
- 
-
-The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`
-
-You need to modify the `JAVA_HOME` path first at line 29. Uncomment the export `JAVA_HOME` line (line 29) and set it to: `export JAVA_HOME=/Library/Java/Home`.
-
-Then you need to modify the `HBASE_CLASSPATH` path first at line 32. Uncomment the export `HBASE_CLASSPATH` line (line 32) and set it to: `export HBASE_CLASSPATH=/usr/local/hadoop-1.1.2/conf`. Note: this path `/usr/local/hadoop-1.1.2/conf` indicts your conf folder of your Hadoop, you need to modify it according to your Hadoop path in your Cluster.
-
-At last, you need modify the `HABASE_HEAPSIZE` at line 35. Uncomment the export HABASE_HEAPSIZE line (line 35) and set it to: `export HBASE_HEAPSIZE=1000`.
-
-###Step 2.2: Configuring hbase-site.xml
-
-The path of this file is: `hbase-0.94.8/conf/hbase-site.xml`.
-
-In `hbase-site.xml`, you should set `hbase.rootdir` (root directory) for HBase. You should set this directory to some folder in your HDFS. You should also set `hbase.master` for HBase which you may need in your program to do `HBase` operations, such as input path or output path.
-
-There are still two more configurations in `hbase-site.xml`: `hbase.zookeeper.quorum`, `hbase.zookeeper.property.dataDir`.
-
-`hbase.zookeeper.quorum` indicts the slave node for hbase, and the number of slave should be odd number. `hbase.zookeeper.property.dataDir` is the data dictionary of zookeeper. 
-
-You need to make your `hbase-site.xml` similar to the following configuration: 
-
+You need to modify the `data_file_directories` at line 114 to this :
 ```
-<configuration>
-    <property>
-        <name>hbase.rootdir</name>
-        <value>hdfs://129.105.126.130:9000/hbase</value>
-    </property>
-    <property>
-        <name>hbase.cluster.distributed</name>
-        <value>true</value>
-    </property>
-    <property>
-        <name>hbase.master</name>
-        <value>129.105.126.130:60000</value>
-        <description>The host and port that the HBase master runs at.</description>
-    </property>
-    <property>
-        <name>hbase.zookeeper.quorum</name>
-        <value>129.105.126.131,129.105.126.132,129.105.126.133</value>
-    </property>
-    <property>
-        <name>hbase.zookeeper.property.dataDir</name>
-        <value>/tmp/xiling/hdfs/zookeeper</value>
-        <description>Property from ZooKeeper's config zoo.cfg. The directory where the snapshot is stored.</description>
-    </property>
-</configuration>
+data_file_directories:
+    - /files2/scratch/apache-cassandra-1.2.6/cassandra-data/data/
 ```
 
-You may need to make folder for HBase in HDFS. As in the above `hbase-site.xml`, `hbase.rootdir` is set to `hdfs://localhost:9000/hbase`, you need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
+You need to modify the `commitlog_directory` at 117 to this:
+```
+commitlog_directory: /files2/scratch/xiling/apache-cassandra-1.2.6/cassandra-data/commitlog/
+```
 
-###Step 2.3: Configuring regionservers
-The path of this file is: `hbase-0.94.8/conf/regionservers`.
+You need to modify the `saved_caches_directory` at 197 to this:
+```
+saved_caches_directory: /files2/scratch/xiling/apache-cassandra-1.2.6/cassandra-data/saved_caches/
+```
+
+###Step 2.2: Configuring log4j-server.properties
+
+The path of this file is: `apache-cassandra-1.2.6/conf/log4j-server.properties`.
+
+In `log4j-server.properties`, you should set `log4j.appender.R.File` (log file) for Cassandra. You should set like this:
+```
+log4j.appender.R.File=/files2/scratch/apache-cassandra-1.2.6/cassandra-data/system.log
+```
+###Step 2.3: Configuring for multiple data centers
+In order to configure for multiple data centers, we need to modify the `` The path of this file is: `hbase-0.94.8/conf/regionservers`.
 
 In file `regionservers`, you need to indict the slaves node of HBase. The default value is localhost, you may want to change it into the IP of your slaves node of HBase. For this tutorial, there are `three` slave nodes. (Slave nodes must be `odd number`.) You need to make your `slaves` file similar to the following configuration:
 ```

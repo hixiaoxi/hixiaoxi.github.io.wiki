@@ -99,10 +99,30 @@ listen_address: 10.1.1.242
 endpoint_snitch: PropertyFileSnitch
 ```
 
-The modifications for social 11 - social 19 are the same as social 10 except for the listen_address. For example, the listen_address of social 11 is 10.1.1.243.
+The modifications for `social 11` - `social 19` are the same as `social 10` except for the listen_address. For example, the listen_address of `social 11` is `10.1.1.243`.
 
-###Step 2.4: Replacing Hadoop Core Jar File
-As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-core-*.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-core-*.jar` in `hadoop-1.1.2`. If they are not the same, you need to replace the `hadoop-core-*.jar` in `hbase-0.94.8/lib` with `hadoop-core-*.jar` in `hadoop-1.1.2`.
+###Step 2.4: Configuring cassandra-topology.properties
+
+The path of this file is: `/files2/scratch/apache-cassandra-1.2.6/conf/cassandra-topology.properties`
+ 
+You need to indict the data center, seed node in this file. You may have the following configuration file:
+
+```
+# Cassandra Node IP=Data Center:Rack
+10.1.1.242=DC1:RAC1
+10.1.1.243=DC1:RAC1
+10.1.1.244=DC1:RAC1
+10.1.1.245=DC1:RAC1
+10.1.1.246=DC1:RAC1
+10.1.1.247=DC2:RAC1
+10.1.1.248=DC2:RAC1
+10.1.1.249=DC2:RAC1
+10.1.1.250=DC2:RAC1
+10.1.1.251=DC2:RAC1
+
+# default for unknown nodes
+default=DC1:RAC1
+```
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start

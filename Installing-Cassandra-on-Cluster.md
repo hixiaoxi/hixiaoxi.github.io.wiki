@@ -28,9 +28,19 @@ You can use this [link](http://mirror.symnds.com/software/Apache/cassandra/1.2.6
 Unpack the `apache-cassandra-1.2.6-bin.tar.gz` in any directory you want, I put it in `/files2/scratch`. Use the following command for unpacking: `tar -xzvf apache-cassandra-1.2.6-bin.tar.gz`.
 
 You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your cluster is `user`, the group of `user` is `usergroup`, you can use the following command to give yourself the ownership of the directory: `chown -R user:usergroup apache-cassandra-1.2.6`.
-## Step 2: Configuring HBase
-There are three steps for configuring HBase.
-###Step 2.1: Configuring hbase-env.sh
+## Step 2: Configuring Cassandra
+If you have `root` ownership, you need just configure `cassandra.yaml`. If you do NOT have `root` ownership, you may need configure some other files. In this tutorial, we will do the configuration without root ownership. There are three steps for configuring Cassandra.
+###Step 2.1: Configuring data and log directory.
+As we do NOT have root ownership, we need to make the directories for Cassandra's data and Cassandra's log. In this tutorial, we put data and log in `apache-cassandra-1.2.6` install folder.
+
+In the folder `apache-cassandra-1.2.6`, create a new folder for Cassandra's data and Cassandra's log: `mkdir cassandra-data`.
+
+Then in the folder `apache-cassandra-1.2.6/cassandra-data`, create three folders: `mkdir data saved_caches commitlog`.
+
+Then we need to set these three folders in `cassandra.yaml` file. `cassandra.yaml`'s path is `/files2/scratch/apache-cassandra-1.2.6/conf`.
+
+ 
+
 The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`
 
 You need to modify the `JAVA_HOME` path first at line 29. Uncomment the export `JAVA_HOME` line (line 29) and set it to: `export JAVA_HOME=/Library/Java/Home`.

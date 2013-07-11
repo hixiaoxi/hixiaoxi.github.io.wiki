@@ -126,68 +126,44 @@ default=DC1:RAC1
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start
-Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.**
+At the directory `apache-cassandra-1.2.6/bin`, use this command to start cassandra: `./cassandra -f` in front ground. You can also use this command to start cassandra: `./cassandra -f` in back ground.
 
-At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
+You need to start the seed node first, then start other node. You can use this command `bin/nodetool status` to check the status of cassandra cluster and get the following result:
+```
+Datacenter: DC1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  10.1.1.246  173.59 KB  256     9.8%              a56f5ebe-fa60-4629-b7dc-c8ab2b2b9da8  RAC1
+UN  10.1.1.244  159.6 KB   256     11.0%             c0639266-0b3f-462c-aee5-17ba39ca4cbf  RAC1
+UN  10.1.1.245  173.84 KB  256     10.3%             4aae02ab-61b3-49f3-82d9-2ddfbfe5c7f8  RAC1
+UN  10.1.1.242  173.27 KB  256     9.5%              82abae9b-f2a0-4059-9852-51fe4441cdb3  RAC1
+UN  10.1.1.243  169.3 KB   256     10.8%             0a979610-8f70-4ed8-8c53-d1034c3635a9  RAC1
+Datacenter: DC2
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  10.1.1.247  164.5 KB   256     9.7%              6e7eecf5-ac2a-40df-902c-634b18e0a9f9  RAC1
+UN  10.1.1.250  149.71 KB  256     9.3%              d85b367b-50b2-45d3-9494-438ddd5bc1da  RAC1
+UN  10.1.1.251  178.51 KB  256     8.8%              f069c2cb-0534-4395-9acf-abd11562f7ca  RAC1
+UN  10.1.1.248  168.91 KB  256     10.4%             52732776-05ac-43fe-a1d6-dc11e0cbce23  RAC1
+UN  10.1.1.249  178.38 KB  256     10.4%             2f884b06-baec-4143-9c46-ad70ef91c127  RAC1
 
-If you get the information page about Hadoop and HBase, your Hadoop and HBase is working now.
-
+```
 ###Step 3.2: Test
-At master node's or any slave node's directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
+At node's directory 'apache-cassandra-1.2.6', use this command to login `Cassandra Shell`: `bin/cassandra-cli`. Then you will get into Cassandra Shell with following information:
 
 ```
-HBase Shell; enter 'help<RETURN>' for list of supported commands.
-Type "exit<RETURN>" to leave the HBase Shell
-Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
+Connected to: "Test Cluster" on 127.0.0.1/9160
+Welcome to Cassandra CLI version 1.2.6
 
-hbase(main):001:0>
-```
-You can use this command to check the status of HBase: `status`.
+Type 'help;' or '?' for help.
+Type 'quit;' or 'exit;' to quit.
 
-```
-HBase Shell; enter 'help<RETURN>' for list of supported commands.
-Type "exit<RETURN>" to leave the HBase Shell
-Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
-
-hbase(main):001:0> status
-2 servers, 0 dead, 2.0000 average load
+[default@unknown] 
 ```
 
-You can use this command to create tables in HBase: `create 't1', 'f1'`. `t1` is the name of table, 'f1' is the name of column.
-
-```
-hbase(main):001:0> create 't1', 'f1'
-0 row(s) in 7.0830 seconds
-```
-
-You can use this command to insert data to table in HBase: `put 't1', 'r1', 'f1', 'bar'`. `t1` is the name of table, 'r1' is the name of row, 'f1' is the name of column. Table name and column name must be the same with what you created before. In this example, I use this command 'create 't1', 'f1'`. So I should use 't1' and 'f1' in the insert command.
-
-```
-hbase(main):002:0> put 't1', 'r1', 'f1', 'bar'
-0 row(s) in 1.1590 seconds
-```
-
-You can use this command to show all tables in HBase: `list`. 
-
-```
-hbase(main):013:0> list
-TABLE                                                                                                         
-t1                                                                                                         
-t2                                                                                                            
-2 row(s) in 0.0460 seconds
-```
-
-You can use this command to show all rows in a particular table: `scan 't1'`.
-
-```
-hbase(main):004:0> scan 't1'
-ROW                            COLUMN+CELL                                                                          
- r1                            column=f1:, timestamp=1371667797701, value=bar                                       
- r2                            column=f1:, timestamp=1371669866989, value=foo                                       
- r3                            column=f1:, timestamp=1371669881657, value=hello                                     
- r4                            column=f1:, timestamp=1371673293218, value=value4                                    
- ug                            column=f1:, timestamp=1371673303869, value=value4                                    
-5 row(s) in 0.2540 seconds
-```
-Enjoy HBase at Cluster.
+Enjoy Cassandra at Cluster.
 

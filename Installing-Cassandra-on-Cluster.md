@@ -64,14 +64,43 @@ In `log4j-server.properties`, you should set `log4j.appender.R.File` (log file) 
 log4j.appender.R.File=/files2/scratch/apache-cassandra-1.2.6/cassandra-data/system.log
 ```
 ###Step 2.3: Configuring for multiple data centers
-In order to configure for multiple data centers, we need to modify the `` The path of this file is: `hbase-0.94.8/conf/regionservers`.
+In order to configure multiple data centers, we need to modify the `cassandra.yaml` The path of this file is: `/files2/scratch/apache-cassandra-1.2.6/conf/cassandra.yaml`. In this tutorial, we will set two data centers on ten nodes. Each data center will have one `seed node`.
 
-In file `regionservers`, you need to indict the slaves node of HBase. The default value is localhost, you may want to change it into the IP of your slaves node of HBase. For this tutorial, there are `three` slave nodes. (Slave nodes must be `odd number`.) You need to make your `slaves` file similar to the following configuration:
+**What is `seed node` in Cassandra?** (Quoted from FAQ of DataStax)
+A seed node in Cassandra is a node that is contacted by other nodes when they first start up and join the cluster. A cluster can have multiple seed nodes. Cassandra uses a protocol called gossip to discover location and state information about the other nodes participating in a Cassandra cluster. When a node first starts, it contacts a seed node to bootstrap the gossip communication process. The seed node designation has no purpose other than bootstrapping new nodes joining the cluster. Seed nodes are not a single point of failure. 
+
+So our structure is:
 ```
-129.105.126.131
-129.105.126.132
-129.105.126.133
+Data Center One:
+10.1.1.242 priv-social10 Seed Node
+10.1.1.243 priv-social11
+10.1.1.244 priv-social12
+10.1.1.245 priv-social13
+10.1.1.246 priv-social14
+
+Data Center Two:
+10.1.1.247 priv-social15 Seed Node
+10.1.1.248 priv-social16
+10.1.1.249 priv-social17
+10.1.1.250 priv-social18
+10.1.1.251 priv-social19
 ```
+
+In file `cassandra.yaml`, you need to indict the some parameters for Cassandra cluster. We will take social10 as example.
+You need make following modifications:
+```
+cluster_name: 'Test Cluster'
+num_tokens: 256
+seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+         - seeds:  "10.1.1.242,10.1.1.247"
+listen_address: 10.1.1.242
+endpoint_snitch: PropertyFileSnitch
+```
+
+The modifications for social 11 - social 19 are the same as social 10 except for the listen_address. For example, the listen_address of social 11 is 10.1.1.243.
+
 ###Step 2.4: Replacing Hadoop Core Jar File
 As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-core-*.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-core-*.jar` in `hadoop-1.1.2`. If they are not the same, you need to replace the `hadoop-core-*.jar` in `hbase-0.94.8/lib` with `hadoop-core-*.jar` in `hadoop-1.1.2`.
 

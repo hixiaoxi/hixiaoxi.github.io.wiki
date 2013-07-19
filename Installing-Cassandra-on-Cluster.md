@@ -126,7 +126,7 @@ default=DC1:RAC1
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start
-At the directory `apache-cassandra-1.2.6/bin`, use this command to start cassandra: `./cassandra -f` in front ground. You can also use this command to start cassandra: `./cassandra -f` in back ground.
+At the directory `apache-cassandra-1.2.6/bin`, use this command to start cassandra: `./cassandra -f` in front ground. You can also use this command to start cassandra: `./cassandra` in back ground.
 
 You need to start the seed node first, then start other node. You can use this command `bin/nodetool status` to check the status of cassandra cluster and get the following result:
 ```

@@ -5,7 +5,6 @@ Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of
 
 In this tutorial, we will install `YCSB` on clusters and run the benchmark for `Cassandra`. As the latest version of `YCSB` is published one year ago and the latest version of `Cassandra` is not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Cassandra`. 
 
-```
 Before you install YCSB on your Cluster, you need make sure that:
 
     1. You have Java and the latest JDK on your Cluster system.

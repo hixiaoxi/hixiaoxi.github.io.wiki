@@ -3,21 +3,8 @@ Yahoo! Cloud Serving Benchmark (`YCSB`) project is a framework and common set of
     The YCSB Client, an extensible workload generator
     The Core workloads, a set of workload scenarios to be executed by the generator
 
-In this tutorial, we will install `YCSB` on clusters and run the benchmark for `HBase`. As the latest version of `YCSB` is published one year ago and the latest version of `Hadoop` and `HBase` are not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Hadoop` and `HBase`. 
+In this tutorial, we will install `YCSB` on clusters and run the benchmark for `Cassandra`. As the latest version of `YCSB` is published one year ago and the latest version of `Cassandra` is not compatible with the published `YCSB`, we need to download the source code of `YCSB` and install it according to the version of `Cassandra`. 
 
-As the compatible problems among `Hadoop`, `HBase` and `YCSB`, we need to use `hadoop-1.1.2` and `hbase-0.94.7`. The following table is the compatibility table for Hadoop and HBase.
-```
- 	               HBase-0.92.x	HBase-0.94.x	HBase-0.95
-Hadoop-0.20.205	            S               X               X
-Hadoop-0.22.x 	            S               X               X
-Hadoop-1.0.0-1.0.2[a] 	    S	            S	            X
-Hadoop-1.0.3+	            S               S               S
-Hadoop-1.1.x 	            NT	            S	            S
-Hadoop-0.23.x 	            X	            S	            NT
-Hadoop-2.x 	            X	            S	            S
-
-[a] HBase requires hadoop 1.0.3 at a minimum;
-there is an issue where we cannot find KerberosUtil compiling against earlier versions of Hadoop.
 ```
 Before you install YCSB on your Cluster, you need make sure that:
 
@@ -25,16 +12,11 @@ Before you install YCSB on your Cluster, you need make sure that:
 
     2. You have ssh on your Cluster system.
 
-    3. You have Hadoop running on your Cluster system.
-
-    4. You have HBase running on your Cluster system.
+    3. You have Cassandra running on your Cluster system.
 
 
-In this tutorial, we have already built a cluster with one master node and three slave nodes.
+In this tutorial, we have already built a cluster with ten nodes.
 
-Master Node: 
-```
-129.105.126.130 priv-social3
 ```
 Slave Nodes: 
 ```

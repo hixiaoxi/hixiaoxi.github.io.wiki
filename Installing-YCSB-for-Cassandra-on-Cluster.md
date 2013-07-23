@@ -18,23 +18,21 @@ Before you install YCSB on your Cluster, you need make sure that:
 In this tutorial, we have already built a cluster with ten nodes.
 
 ```
-Slave Nodes: 
+10.1.1.242 priv-social10
+10.1.1.243 priv-social11
+10.1.1.244 priv-social12
+10.1.1.245 priv-social13
+10.1.1.246 priv-social14
+10.1.1.247 priv-social15
+10.1.1.248 priv-social16
+10.1.1.249 priv-social17
+10.1.1.250 priv-social18
+10.1.1.251 priv-social19
 ```
-129.105.126.131 priv-social4
-129.105.126.132 priv-social5
-129.105.126.133 priv-social6
-```
-
-**The slave nodes should be odd number, please refer the reason in the following part, which is quoted from [The Apache HBase™ Reference Guide ](http://hbase.apache.org/book.html):**
-
-**How many ZooKeepers should I run?**
-
-You can run a ZooKeeper ensemble that comprises 1 node only but in production it is recommended that you run a ZooKeeper ensemble of 3, 5 or 7 machines; the more members an ensemble has, the more tolerant the ensemble is of host failures. Also, run an odd number of machines. In ZooKeeper, an even number of peers is supported, but it is normally not used because an even sized ensemble requires, proportionally, more peers to form a quorum than an odd sized ensemble requires. For example, an ensemble with 4 peers requires 3 to form a quorum, while an ensemble with 5 also requires 3 to form a quorum. Thus, an ensemble of 5 allows 2 peers to fail, and thus is more fault tolerant than the ensemble of 4, which allows only 1 down peer.
-
 ## Step 1: Downloading YCSB
 
 ###Step 1.1: Downloading YCSB
-There are two methods to download YCSB, the first one is to use wget to get `ycsb-0.1.4` which is the latest release version of YCSB. But this latest release version of YCSB is released one year ago, there are many compatible problems among `Hadoop`, `HBase` and `ycsb-0.1.4`. If you use the released `ycsb-0.1.4`, you may get such a error when you test `HBase` via `YCSB`: `Not a host:port pair;`. So the first method does NOT work now.
+There are two methods to download YCSB, the first one is to use wget to get `ycsb-0.1.4` which is the latest release version of YCSB. But this latest release version of YCSB is released one year ago, there are many compatible problems between `Cassandra` and `ycsb-0.1.4`. So the first method does NOT work now.
 
 You have to use the second method, `git` command, to clone the source code of YCSB to your cluster: 
 ```
@@ -47,30 +45,42 @@ Before you run command `mvn clean package` to install YCSB at the your folder `Y
 
 The path of this `pom.xml` is `YCSB/pom.xml`.
 
-###Step 2.1: HBase version
-First, you need to modify this file to indict which version HBase you use. As we use `hbase-0.94.7`, we need to change line 47 to `<hbase.version>0.94.7</hbase.version>`.
+###Step 2.1: add slf4j-log4j12 and log4j
 
-###Step 2.2: slf4j version
-
-You need to modify the slf4j version to avoid issue with SLF4J binding. This issue will have the following error:
+You need to add dependency for slf4j-log4j12 to avoid issue with SLF4J loading. This issue will have the following error:
 ```
-SLF4J: slf4j-api 1.6.x (or later) is incompatible with this binding.
-SLF4J: Your binding is version 1.5.5 or earlier.
-SLF4J: Upgrade your binding to version 1.6.x. or 2.0.x 
-...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 ```
-So you need to change slf4j version to 1.5.5 and you need change line 40 to `<version>1.5.5</version>`.
+In order to avoid above error, you also need to add dependency for log4j.
 
-###Step 2.3: Elasticsearch
-However, `slf4j 1.5.5` does NOT support `elasticsearch`. So you need to remove this project `elasticsearch` from `YCSB`. In order to remove `elasticsearch`, you just need to delete line 68 `<module>elasticsearch</module>`. That's all.
+You need add dependency for slf4j-log4j12 and log4j after line 41, your pom.xml line 33 - line 51 will be the following:
 
-###Step 2.4: Replacing hbase-site.xml
-You need to replace the default `hbase-site.xml` in `YCSB` with your `hbase-site.xml` in your `hbase-0.94.7`.
+```
+    <!--
+    Nail down slf4j version to 1.6 so that it defaults to no-op logger.
+    http://www.slf4j.org/codes.html#StaticLoggerBinder
+    -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.6.4</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-log4j12</artifactId>
+      <version>1.6.4</version>
+    </dependency>
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.17</version>
+    </dependency>
 
-The path for `hbase-site.xml` in `YCSB` is : `YCSB/hbase/src/main/conf/hbase-site.xml`.
-The path for `hbase-site.xml` in `hbase-0.94.7` is : `hbase-0.94.7/conf/hbase-site.xml`.
+```
 
-After replacing `hbase-site.xml`, you are ready to install YCSB.
+
 
 ## Step 3: Installing YCSB
 In the folder `YCSB`, you need simply run this command to install `YCSB`: `mvn clean package`. You will get the some output which is similar with following output:

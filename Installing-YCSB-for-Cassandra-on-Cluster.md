@@ -138,11 +138,10 @@ In the folder `YCSB`, you need simply run this command to install `YCSB`: `mvn c
 
 ## Step 4: Testing HBase via YCSB
 ###Step 4.1: Starting
-Before you test `HBase` via `YCSB`, you need to make sure Hadoop has been already started. You can use this [link](http://129.105.126.130:50070/dfshealth.jsp) to check the status of Hadoop: `http://129.105.126.130:50070/dfshealth.jsp`. **You need to modify the IP according to your master node's IP.** 
-
-You also need to make sure `HBase` has been already started. You can use this [link](http://129.105.126.130:60010/master-status) to check the status of HBase: `http://129.105.126.130:60010/master-status`. If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp` for `Hadoop`, `curl http://129.105.126.130:60010/master-status` for `HBase`. **You need to modify the IP according to your master node's IP.**
-
-If you get the information page about Hadoop and HBase, your Hadoop and HBase is working now.
+Before you test `Cassandra`, you need to make sure `Cassandra` on all cluster nodes have been already started. You can use this command `jps` to check whether `Cassandra` has been started or not. If you get the following output, then you are ready.
+```
+32754 CassandraDaemon
+```
 
 ###Step 4.2: Creating usertable
 Before you running any HBase test via YCSB, you need create the default `usertable`.

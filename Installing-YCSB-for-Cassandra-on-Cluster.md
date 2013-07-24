@@ -144,30 +144,31 @@ Before you test `Cassandra`, you need to make sure `Cassandra` on all cluster no
 ```
 
 ###Step 4.2: Creating usertable
-Before you running any HBase test via YCSB, you need create the default `usertable`.
+Before you running any `Cassandra` test via YCSB, you need create the default keyspace named `usertable` and the default column `data` .
 
-At master node's or any slave node's directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
-
-```
-HBase Shell; enter 'help<RETURN>' for list of supported commands.
-Type "exit<RETURN>" to leave the HBase Shell
-Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
-
-hbase(main):001:0>
-```
-Then you can use this command to create `usertable` of HBase: `create 'usertable', 'family'`.
+At master node's directory 'apache-cassandra-1.2.6/bin', use this command to change into `Cassandra Shell`: `./cassandra-cli`. Then you will get into `Cassandra` Shell with following information:
 
 ```
-HBase Shell; enter 'help<RETURN>' for list of supported commands.
-Type "exit<RETURN>" to leave the HBase Shell
-Version 0.94.8, r1485407, Wed May 22 20:53:13 UTC 2013
+Connected to: "Single Node Cluster" on 127.0.0.1/9160
+Welcome to Cassandra CLI version 1.2.6
 
-hbase(main):001:0> create 'usertable', 'family'
+Type 'help;' or '?' for help.
+Type 'quit;' or 'exit;' to quit.
+
+[default@unknown] 
 ```
+Then you can use this command to create `usertable` of Cassandra: `create keyspace usertable with placement_strategy = 'org.apache.cassandra.locator.SimpleStrategy' and strategy_options = [{replication_factor:1}];`
+
+Then change your KeySpace to usertable: `use usertable;`
+
+At last create the column for `usertable`: `create column family data with column_type = 'Standard' and comparator = 'UTF8Type';`
 ###Step 4.3: Testing HBase
-In the folder `YCSB`, you can use this command to test HBase: `./bin/ycsb load hbase -P workloads/workloada -p columnfamily=family`.
+In the folder `YCSB`, you can use this command to test Cassandra: 
+```
+./bin/ycsb load cassandra-10 -P workloads/workloada -p hosts=10.1.1.242,10.1.1.243,10.1.1.244,10.1.1.245,10.1.1.246,10.1.1.247,10.1.1.248,10.1.1.249,10.1.1.250,10.1.1.251 -p cassandra.connectionretries=1 -p cassandra.operationretries=1
+```
 
-In the above command, `columnfamily` is the column name of your `usertable`, `workloads/workloada` is the default workload configuration file. It gives the operation count and read/write ratio.
+In the above command, `hosts` is all the IPs of our ten nodes Cassandra Cluster, `workloads/workloada` is the default workload configuration file. It gives the operation count and read/write ratio.
 
 If you run the default `workloada`, you will get some output which is similar with the following output:
 ```

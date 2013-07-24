@@ -14,7 +14,7 @@ Before you install YCSB on your Cluster, you need make sure that:
     3. You have Cassandra running on your Cluster system.
 
 
-In this tutorial, we have already built a cluster with ten nodes.
+In this tutorial, we have already built a `Cassandra` cluster with ten nodes.
 
 ```
 10.1.1.242 priv-social10
@@ -44,7 +44,7 @@ Before you run command `mvn clean package` to install YCSB at the your folder `Y
 
 The path of this `pom.xml` is `YCSB/pom.xml`.
 
-###Step 2.1: add slf4j-log4j12 and log4j
+###Step 2.1: add dependency for slf4j-log4j12 and log4j
 
 You need to add dependency for slf4j-log4j12 to avoid issue with SLF4J loading. This issue will have the following error:
 ```
@@ -52,9 +52,9 @@ SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 ```
-In order to avoid above error, you also need to add dependency for log4j.
+As you need add dependency slf4j-log4j12 and slf4j-log4j12 needs log4j, you may also need to add dependency for log4j. 
 
-You need add dependency for slf4j-log4j12 and log4j after line 41, your pom.xml line 33 - line 51 will be the following:
+So you need add dependency for slf4j-log4j12 and log4j after line 41, your line 33 - line 51 in pom.xml will be the following:
 
 ```
     <!--

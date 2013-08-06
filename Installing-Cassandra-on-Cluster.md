@@ -123,6 +123,29 @@ You need to indict the data center, seed node in this file. You may have the fol
 # default for unknown nodes
 default=DC1:RAC1
 ```
+###Step 2.5: OpenJDK Problem
+
+If your system uses OpenJDK, you will have the following problem when you start Cassandra. This problem only happens for OpenJDK. 
+```
+xss =  -ea -javaagent:./../lib/jamm-0.2.5.jar -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 
+-Xms4G -Xmx4G -Xmn800M -XX:    +HeapDumpOnOutOfMemoryError -Xss128k
+```
+You need change the stack size in line 185 of cassandra-env.sh. You need change the -Xss180k to a higher value. -Xss280K works for my Cassandra cluster.
+
+The path of this file is: `apache-cassandra-1.2.6/conf/cassandra-env.sh`.
+```
+if [ "`uname`" = "Linux" ] ; then
+  # reduce the per-thread stack size to minimize the impact of Thrift
+  # thread-per-client.  (Best practice is for client connections to
+  # be pooled anyway.) Only do so on Linux where it is known to be
+  # supported.
+  # u34 and greater need 180k
+  JVM_OPTS="$JVM_OPTS -Xss280k"
+fi
+echo "xss = $JVM_OPTS"
+```
+
+You are ready to go.
 
 ## Step 3: Start, and Test
 ###Step 3.1: Start

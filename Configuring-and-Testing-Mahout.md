@@ -9,17 +9,22 @@ Before you install Mahout on your Cluster, you need make sure that:
     3. You have Hadoop running on your Cluster.
 
 
-In this tutorial, we will build a cluster with one master node and four slave nodes.
+In this tutorial, we will configure and test Mahout on a Hadoop cluster with one master node and nine slave nodes.
 Master Node: 
 ```
-129.105.126.130 priv-social3
+129.105.126.242 priv-social10
 ```
 Slave Nodes:
 ```
-129.105.126.131 priv-social4
-129.105.126.132 priv-social5
-129.105.126.133 priv-social6
-129.105.126.134 priv-social7
+129.105.126.243 priv-social11
+129.105.126.244 priv-social12
+129.105.126.245 priv-social13
+129.105.126.246 priv-social14
+129.105.126.247 priv-social15
+129.105.126.248 priv-social16
+129.105.126.249 priv-social17
+129.105.126.250 priv-social18
+129.105.126.251 priv-social19
 ```
 
 

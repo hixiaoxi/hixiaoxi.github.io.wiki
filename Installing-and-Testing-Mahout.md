@@ -53,6 +53,17 @@ We will do 3 test example in this tutorial.
 ### Step 3.1: Twenty Newsgroups Classification Example
 The 20 Newsgroups data set is a collection of approximately 20,000 newsgroup documents, partitioned (nearly) evenly across 20 different newsgroups. The 20 newsgroups collection has become a popular data set for experiments in text applications of machine learning techniques, such as text classification and text clustering. We will use Mahout Bayes Classifier to create a model that would classify a new document into one of the 20 newsgroup.
 
+you need download data file first and then run this script in `mahout-distribution-0.8` folder: ./examples/bin/classify-20newsgroups.sh 
+
+**Note:**
+This script only download data from website, but it doesn't put test data into HDFS. So you need put test data into HDFS manually.
+
+You can download test data from this address: http://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz.
+
+Then unzip this package, you will get 20news-bydate-test and 20news-bydate-train/. Copy these two folder to HDFS:
+
+hadoop fs -put 20news-bydate-test 20news-bydate-train /tmp/mahout-work-download/20news-all
+
 
 
 

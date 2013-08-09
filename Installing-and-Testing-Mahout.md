@@ -26,63 +26,36 @@ Slave Nodes:
 129.105.126.250 priv-social18
 129.105.126.251 priv-social19
 ```
-
+## Step 1: Download the Released Mahout
+### Step 1.1: Download
 You can use this [link](mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz) to download Mahout 0.8 (http://mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz)
 
-According to https://coderwall.com/p/pkyhwq:
+### Step 1.2: Installing Mahout
+Unpack the `mahout-distribution-0.8.tar.gz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf mahout-distribution-0.8.tar.gz`.
 
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user mahout-distribution-0.8`.
+
+### Step 1.3: Setting Environment Variables
+
+We need set HADOOP_HOME and MAHOUT_HOME before testing.
+```
+export HADOOP_HOME=/tmp/hadoop-1.1.2
+export PATH=$HADOOP_HOME/bin:$PATH
+
+export MAHOUT_HOME=/tmp/mahout-distribution-0.8
+export PATH=$MAHOUT_HOME/bin:$PATH
 ```
 
-While running the Mahout Wikipedia examples, I found I had to call the example applications by full path:
+## Step 3: Testing Mahout
+There is no need for configuring Mahout, so we are ready for testing now.
 
-$MAHOUT_HOME/bin/mahout org.apache.mahout.text.wikipedia.WikipediaXmlSplitter -d $MAHOUT_HOME/examples/temp/enwiki-latest-pages-articles.xml -o wikipedia/chunks -c 64
-
-rather than just WikipediaXmlSplitter. Also be aware of case - the docs currently list wikipediaXMLSplitter.
-
-```
+We will do 3 test example in this tutorial.
+### Step 3.1: Twenty Newsgroups Classification Example
+The 20 Newsgroups data set is a collection of approximately 20,000 newsgroup documents, partitioned (nearly) evenly across 20 different newsgroups. The 20 newsgroups collection has become a popular data set for experiments in text applications of machine learning techniques, such as text classification and text clustering. We will use Mahout Bayes Classifier to create a model that would classify a new document into one of the 20 newsgroup.
 
 
-## Step 1: Edit hosts File and Enable SSH to localhost
-### Step 1.1: Edit hosts File
-First of all, you may need to modify the hosts file to indict IP of master node and slave nodes. This path of this file is: `/ect/hosts`.
-You may need root authority to modify this file. You need to make your `hosts` file similar to the following file:
-```
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
-129.105.126.130 priv-social3
-129.105.126.131 priv-social4
-129.105.126.132 priv-social5
-129.105.126.133 priv-social6
-129.105.126.134 priv-social7
-```
 
-### Step 1.2: SSH localhost
-We will use the following two commands to enable ssh localhost without password in `social3`:
 
-`$:~ ssh-keygen -t rsa -P ""`
-
-`$:~ cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
-
-(Use the default path $HOME/.ssh/id_rsa.pub, directly click **enter** after the first command)
-
-Then you can cat the the id_rsa.pub into slaves' authorized_keys. Take `social4` as example, suppose that your user name is `user`, you can use the following two commands in `social3` to cat the id_rsa.pub of `social3` to `social4`: 
-```
-scp id_rsa.pub user@10.1.1.131:.
-cat id_rsa.pub >> .ssh/authorized_keys
-```
-You need to login `social4`'s user directory between the first command and the second command.
-
-## Step 2: Downloading and Installing Hadoop
-### Step 2.1: Downloading Hadoop
-You can use this [link](http://apache.osuosl.org/hadoop/common/stable/hadoop-1.1.2.tar.gz) (http://apache.osuosl.org/hadoop/common/stable/hadoop-1.1.2.tar.gz) to download `Hadoop-1.1.2`.
-
-### Step 2.2: Installing Hadoop
-Unpack the `hadoop-1.1.2.tar.gz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf hadoop-1.1.2.tar.gz`.
-
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user hadoop-1.1.2`.
-
-## Step 3: Configuring Hadoop
-There are six files that you need edit in this step.
-### Step 3.1: Configuring hadoop-env.sh
 The path of this file is: `hadoop-1.1.2/conf/hadoop-env.sh`.
 
 You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: `export JAVA_HOME=/usr/lib/jvm/java-1.6.0-openjdk-1.6.0.0.x86_64`. This is my JAVA_HOME path, you may need to modify this path according to your system.
@@ -241,3 +214,15 @@ Enjoy Hadoop at you Cluster.
 
 
 
+
+According to https://coderwall.com/p/pkyhwq:
+
+```
+
+While running the Mahout Wikipedia examples, I found I had to call the example applications by full path:
+
+$MAHOUT_HOME/bin/mahout org.apache.mahout.text.wikipedia.WikipediaXmlSplitter -d $MAHOUT_HOME/examples/temp/enwiki-latest-pages-articles.xml -o wikipedia/chunks -c 64
+
+rather than just WikipediaXmlSplitter. Also be aware of case - the docs currently list wikipediaXMLSplitter.
+
+```

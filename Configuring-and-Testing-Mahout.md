@@ -27,7 +27,7 @@ Slave Nodes:
 129.105.126.251 priv-social19
 ```
 
-
+You can use this [link](mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz) to download Mahout 0.8 (http://mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz)
 
 According to https://coderwall.com/p/pkyhwq:
 

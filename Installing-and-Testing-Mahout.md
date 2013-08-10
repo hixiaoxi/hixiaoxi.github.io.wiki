@@ -46,11 +46,11 @@ export MAHOUT_HOME=/tmp/mahout-distribution-0.8
 export PATH=$MAHOUT_HOME/bin:$PATH
 ```
 
-## Step 3: Testing Mahout
+## Step 2: Testing Mahout
 There is no need for configuring Mahout, so we are ready for testing now.
 
 We will do 3 test example in this tutorial.
-### Step 3.1: Twenty Newsgroups Classification Example
+### Step 2.1: Twenty Newsgroups Classification Example
 The 20 Newsgroups data set is a collection of approximately 20,000 newsgroup documents, partitioned (nearly) evenly across 20 different newsgroups. The 20 newsgroups collection has become a popular data set for experiments in text applications of machine learning techniques, such as text classification and text clustering. We will use Mahout Bayes Classifier to create a model that would classify a new document into one of the 20 newsgroup.
 
 you need download data file first and then run this script in `mahout-distribution-0.8` folder: ./examples/bin/classify-20newsgroups.sh 
@@ -64,7 +64,7 @@ Then unzip this package, you will get 20news-bydate-test and 20news-bydate-train
 
 hadoop fs -put 20news-bydate-test 20news-bydate-train /tmp/mahout-work-download/20news-all
 
-### Step 3.2: Configuring core-site.xml
+### Step 2.2: Configuring core-site.xml
 The path of this file is: `hadoop-1.1.2/conf/core-site.xml`.
 
 In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like except under `/tmp` directory, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. 
@@ -91,7 +91,7 @@ You need to make your `core-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-### Step 3.3: Configuring hdfs-site.xml
+### Step 2.3: Configuring hdfs-site.xml
 The path of this file is: `hadoop-1.1.2/conf/hdfs-site.xml`.
 
 In `hdfs-site.xml`, you should set `dfs.replication` (data replication number) for Hadoop. In this local Hadoop version, you can just set this value to `1`. In a real distribute system, you can set this value to some other number in order to guarantee the success of job flow and fulfill data backup. For instance, you set this value to 2, then Hadoop will put the same data in 2 different machine and use the nearest machine for the required data.
@@ -105,7 +105,7 @@ You need to make your `hdfs-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-### Step 3.4: Configuring mapred-site.xml
+### Step 2.4: Configuring mapred-site.xml
 The path of this file is: `hadoop-1.1.2/conf/mapred-site.xml`.
 
 In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.reduce.tasks.maximum`. 
@@ -133,7 +133,7 @@ You need to make your `mapred-site.xml` similar to the following configuration:
     </property>
 </configuration>
 ```
-### Step 3.5: Configuring masters
+### Step 2.5: Configuring masters
 The path of this file is: `hadoop-1.1.2/conf/masters`.
 
 In file `masters`, you need to indict the the master node. The default value is localhost, you may want to change it into the IP of your master node. For this tutorial, the IP of the master node is `129.105.126.130`. So we change the `localhost` to `129.105.126.130`. You need to make your `master` file similar to the following configuration:
@@ -141,7 +141,7 @@ In file `masters`, you need to indict the the master node. The default value is 
 129.105.126.130
 ```
 
-### Step 3.6: Configuring slaves
+### Step 2.6: Configuring slaves
 The path of this file is: `hadoop-1.1.2/conf/slaves`.
 In file `slaves`, you need to indict the slaves node. The default value is localhost, you may want to change it into the IP of your slaves node. For this tutorial, there are four slave nodes. You need to make your `slaves` file similar to the following configuration:
 ```
@@ -150,7 +150,7 @@ In file `slaves`, you need to indict the slaves node. The default value is local
 129.105.126.133
 129.105.126.134
 ```
-### Step 3.7: Sending hadoop-1.1.2 Folder to Slaves
+### Step 2.7: Sending hadoop-1.1.2 Folder to Slaves
 After all the configurations, you need to send your `hadoop-1.1.2` folder to all `slaves` nodes. And the path of `hadoop-1.1.2` in `slaves` nodes must be the same with the path of `hadoop-1.1.2` in `master` node. 
 
 ## Step 4: Format, Start, and Test

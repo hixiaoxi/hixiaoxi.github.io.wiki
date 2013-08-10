@@ -64,15 +64,6 @@ Then unzip this package, you will get 20news-bydate-test and 20news-bydate-train
 
 hadoop fs -put 20news-bydate-test 20news-bydate-train /tmp/mahout-work-download/20news-all
 
-
-
-
-The path of this file is: `hadoop-1.1.2/conf/hadoop-env.sh`.
-
-You need to modify the Java Home path first at line 9. Uncomment the export JAVA_HOME line (line 9) and set it to: `export JAVA_HOME=/usr/lib/jvm/java-1.6.0-openjdk-1.6.0.0.x86_64`. This is my JAVA_HOME path, you may need to modify this path according to your system.
-
-Then you need modify the HADOOP_HEAPSIZE at line 15. Uncomment the export HADOOP_HEAPSIZE line (line 15) and set it to: `export HADOOP_HEAPSIZE=2000`.
-
 ### Step 3.2: Configuring core-site.xml
 The path of this file is: `hadoop-1.1.2/conf/core-site.xml`.
 

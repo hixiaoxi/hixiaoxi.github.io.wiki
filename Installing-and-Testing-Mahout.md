@@ -124,3 +124,31 @@ For meanshift :
 $MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.meanshift.Job
 ```
 ### Step 2.3: Parallel Frequent Pattern Mining
+Mahout has a Top K Parallel FPGrowth Implementation. It is based on this paper http://infolab.stanford.edu/~echang/recsys08-69.pdf with some optimisations in mining the data.
+
+You can download test data set from this website: http://fimi.ua.ac.be/data/. We will use `retail` data for the testing.
+
+Download `retail` data from this link: http://fimi.ua.ac.be/data/retail.dat.
+
+Then make directory and put data into the created directory by the following two commands:
+
+```
+$HADOOP_HOME/bin/hadoop fs -mkdir mahout-test/fpg
+$HADOOP_HOME/bin/hadoop fs -put <PATH TO retial.dat> mahout-test/fpg
+```
+
+```
+nohup mahout fpg \
+    -i mahout-test/fpg/retail.dat \
+    -o mahout-test/fpg/retail-patterns \
+    -k 50 \
+    -method mapreduce \
+    -regex '[\ ]' \
+    -s 2 > mahout-retail-mapreduce-output 2>&1 &
+```
+
+
+
+
+
+

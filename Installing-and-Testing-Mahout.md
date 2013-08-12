@@ -137,6 +137,8 @@ $HADOOP_HOME/bin/hadoop fs -mkdir mahout-test/fpg
 $HADOOP_HOME/bin/hadoop fs -put <PATH TO retial.dat> mahout-test/fpg
 ```
 
+Then you can write a command script to configure the parameter and run test. Here is my command script named `frequent-pattern-mining-retail-mapreduce.sh`.
+
 ```
 nohup mahout fpg \
     -i mahout-test/fpg/retail.dat \
@@ -147,7 +149,7 @@ nohup mahout fpg \
     -s 2 > mahout-retail-mapreduce-output 2>&1 &
 ```
 
-
+Then you can simply run this command `./frequent-pattern-mining-retail-mapreduce.sh` to run the test in background. And all the output will store in mahout-retail-mapreduce-output. 
 
 
 

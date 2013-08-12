@@ -95,167 +95,32 @@ a   b   c   d   e   f   g   h   i   j   k   l   m   n   o   p   q   r   s   t   
 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0    |  0    u     = unknown
 ```
 
-### Step 2.2: Configuring core-site.xml
-The path of this file is: `hadoop-1.1.2/conf/core-site.xml`.
+### Step 2.2: Clustering of synthetic control data
 
-In `core-site.xml`, you should set `hadoop.tmp.dir` (temp directory) for Hadoop. You can set whichever directory you like except under `/tmp` directory, the temp folder does not need exist, Hadoop will create it for you. But you need to make sure that you have the ownership of this folder. 
+You can download test data set from this link: http://archive.ics.uci.edu/ml/databases/synthetic_control/synthetic_control.data. You will get a data file named `synthetic_control.data`.
 
-You can set `hadoop.tmp.dir` in `/tmp/hadoop` directory. Because Linux will only delete the files in `/tmp` directory if the files are not modified for 60 days.
+As the Mahout synthetic control API hard code the input path to `testdata` in HDFS, so you need create the folder in HDFS first and then put downloaded data into HDFS.
 
-You also need to set the `fs.default.name` in core-site.xml. This is the IP address and port number of master node. In our cluster, the IP address of master node is 129.105.126.130. And common port for Hadoop master node is 9000.
-  
-You need to make your `core-site.xml` similar to the following configuration:
-```
-<configuration>
-    <property>
-        <name>hadoop.tmp.dir</name>
-        <value>/tmp/hdfs/hadoop</value>
-        <description>A base for other temporary directories.</description>
-    </property>
-    <property>
-        <name>fs.default.name</name>
-        <value>hdfs://129.105.126.130:9000</value>
-    </property>
-    <property>
-        <name>dfs.hosts.exclude</name>
-        <value>excludes</value>
-    </property>
-</configuration>
-```
-### Step 2.3: Configuring hdfs-site.xml
-The path of this file is: `hadoop-1.1.2/conf/hdfs-site.xml`.
+You can use this command to make `testdata` folder in HDFS: `$HADOOP_HOME/bin/hadoop fs -mkdir testdata`.
 
-In `hdfs-site.xml`, you should set `dfs.replication` (data replication number) for Hadoop. In this local Hadoop version, you can just set this value to `1`. In a real distribute system, you can set this value to some other number in order to guarantee the success of job flow and fulfill data backup. For instance, you set this value to 2, then Hadoop will put the same data in 2 different machine and use the nearest machine for the required data.
+And you can use this command to put `synthetic_control.data` into HDFS: `$HADOOP_HOME/bin/hadoop fs -put <PATH TO synthetic_control.data> testdata`.
 
-You need to make your `hdfs-site.xml` similar to the following configuration:
-```
-<configuration>
-    <property>
-        <name>dfs.replication</name>
-        <value>1</value>
-    </property>
-</configuration>
-```
-### Step 2.4: Configuring mapred-site.xml
-The path of this file is: `hadoop-1.1.2/conf/mapred-site.xml`.
-
-In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `mapred.tasktracker.map.tasks.maximum`, and `mapred.tasktracker.reduce.tasks.maximum`. 
-
-`mapred.job.tracker` is the address for Hadoop Map/Reduce Administration. This address should be compsed by IP address of master node and port number of master node. The id address master node of my cluster is `129.105.126.130`, the common port number for `mapred.job.tracker` is `9001`. So my `mapred.job.tracker` is  `129.105.126.130:9001`.
-
-`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. `mapred.tasktracker.reduce.tasks.maximum` shares the same setting method with `mapred.tasktracker.map.tasks.maximum`.
-
-You need to make your `mapred-site.xml` similar to the following configuration:
-```
-<configuration>
-    <property>
-        <name>mapred.job.tracker</name>
-        <value>129.105.126.130:9001</value>
-    </property>
-
-    <property>
-        <name>mapred.tasktracker.map.tasks.maximum</name>
-        <value>2</value>
-    </property>
-
-    <property>
-        <name>mapred.tasktracker.reduce.tasks.maximum</name>
-        <value>2</value>
-    </property>
-</configuration>
-```
-### Step 2.5: Configuring masters
-The path of this file is: `hadoop-1.1.2/conf/masters`.
-
-In file `masters`, you need to indict the the master node. The default value is localhost, you may want to change it into the IP of your master node. For this tutorial, the IP of the master node is `129.105.126.130`. So we change the `localhost` to `129.105.126.130`. You need to make your `master` file similar to the following configuration:
-```
-129.105.126.130
-```
-
-### Step 2.6: Configuring slaves
-The path of this file is: `hadoop-1.1.2/conf/slaves`.
-In file `slaves`, you need to indict the slaves node. The default value is localhost, you may want to change it into the IP of your slaves node. For this tutorial, there are four slave nodes. You need to make your `slaves` file similar to the following configuration:
-```
-129.105.126.131
-129.105.126.132
-129.105.126.133
-129.105.126.134
-```
-### Step 2.7: Sending hadoop-1.1.2 Folder to Slaves
-After all the configurations, you need to send your `hadoop-1.1.2` folder to all `slaves` nodes. And the path of `hadoop-1.1.2` in `slaves` nodes must be the same with the path of `hadoop-1.1.2` in `master` node. 
-
-## Step 4: Format, Start, and Test
-This is the final step to install installing Hadoop on Cluster
-### Step 4.1: Format
-Hadoop need Hadoop Distributed File System (HDFS) to store data. So we need to format part of our disk into HDFS before running Hadoop. In your master node, change directory to `hadoop-1.1.2/bin`, then use this command to format: `./hadoop namenode -format`.
-
-### Step 4.2: Start
-Then at the same directory `hadoop-1.1.2/bin`, you need start the Hadoop by this command: `./start-all.sh `.  You can also check by access [NameNode](http://129.105.126.130:50070/dfshealth.jsp) `http://129.105.126.130:50070/dfshealth.jsp` and [Hadoop Map/Reduce Administration](http://129.105.126.130:50030/jobtracker.jsp) `http://129.105.126.130:50030/jobtracker.jsp`. (Modify the IP `129.105.126.130` to your master node's IP.) If your server has firewall, you can not direct access above two URL via your local machine's browser. You may use this command in master node or any slave node to check the information: `curl http://129.105.126.130:50070/dfshealth.jsp`.
-
-If both `NameNode` and `Hadoop Map/Reduce Administration` can give you the running information of Hadoop, then everything works well. You can test by running sample program now.
-
-### Step 4.3: Test
-In the master node, at the directory `hadoop-1.1.2`, you can use this command to check every sample MapReduce program and their description: `bin/hadoop jar hadoop-examples-1.1.2.jar`.
-
-You will get the output which is similar to the following output:
-```
-An example program must be given as the first argument.
-Valid program names are:
-  aggregatewordcount: An Aggregate based map/reduce program that counts the words in the input files.
-  aggregatewordhist: An Aggregate based map/reduce program that computes the histogram of the words in the input files.
-  dbcount: An example job that count the pageview counts from a database.
-  grep: A map/reduce program that counts the matches of a regex in the input.
-  join: A job that effects a join over sorted, equally partitioned datasets
-  multifilewc: A job that counts words from several files.
-  pentomino: A map/reduce tile laying program to find solutions to pentomino problems.
-  pi: A map/reduce program that estimates Pi using monte-carlo method.
-  randomtextwriter: A map/reduce program that writes 10GB of random textual data per node.
-  randomwriter: A map/reduce program that writes 10GB of random data per node.
-  secondarysort: An example defining a secondary sort to the reduce.
-  sleep: A job that sleeps at each map and reduce task.
-  sort: A map/reduce program that sorts the data written by the random writer.
-  sudoku: A sudoku solver.
-  teragen: Generate data for the terasort
-  terasort: Run the terasort
-  teravalidate: Checking results of terasort
-  wordcount: A map/reduce program that counts the words in the input files.
-```
-The source code of these sample code are in this path: `hadoop-1.1.2/src/examples/org/apache/hadoop/examples`.
-
-We can run the program `pi` that does not need input now. Use this command: `bin/hadoop jar hadoop-examples-1.1.2.jar pi 2 100`. After terminated, the `pi` program will give you the pi value.
-
-Here are some basic test for distributed Hadoop and Hadoop in single node:
-```
-Sample	     DataSize	  Single Node 	  Four Nodes
-WordCount	1G	  161 seconds	  122 seconds
-                                          392 seconds
-                                          570 seconds
-```
-
-Here are some Hadooop command:
-
-`bin/hadoop dfs -mkdir myDir`: create myDir on dfs
-
-`bin/hadoop dfs -put input myDir`: put input (folder or files) in myDir on dfs 
-
-
-Enjoy Hadoop at you Cluster.
-
-
-
-
-
-
-
-
-According to https://coderwall.com/p/pkyhwq:
+Then you are ready to run this test example now, pick one of the following five examples and run it.
 
 ```
+For canopy :
+$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.canopy.Job
 
-While running the Mahout Wikipedia examples, I found I had to call the example applications by full path:
+For kmeans :
+$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.kmeans.Job
 
-$MAHOUT_HOME/bin/mahout org.apache.mahout.text.wikipedia.WikipediaXmlSplitter -d $MAHOUT_HOME/examples/temp/enwiki-latest-pages-articles.xml -o wikipedia/chunks -c 64
+For fuzzykmeans :
+$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.fuzzykmeans.Job
 
-rather than just WikipediaXmlSplitter. Also be aware of case - the docs currently list wikipediaXMLSplitter.
+For dirichlet :
+$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.dirichlet.Job
 
+For meanshift :
+$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.meanshift.Job
 ```
+### Step 2.3: Parallel Frequent Pattern Mining

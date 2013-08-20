@@ -128,7 +128,9 @@ In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `ma
 
 `mapred.job.tracker` is the address for Hadoop Map/Reduce Administration. This address should be compsed by IP address of master node and port number of master node. The id address master node of my cluster is `129.105.126.130`, the common port number for `mapred.job.tracker` is `9001`. So my `mapred.job.tracker` is  `129.105.126.130:9001`.
 
-`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. `mapred.tasktracker.reduce.tasks.maximum` shares the same setting method with `mapred.tasktracker.map.tasks.maximum`.
+`mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. `mapred.tasktracker.reduce.tasks.maximum` shares the same setting method with `mapred.tasktracker.map.tasks.maximum`. 
+
+If you run a big data example, you may need to modify the memory size for Map and Reduce. `mapred.map.child.java.opts` controls the memory size of Map. `mapred.reduce.child.java.opts` controls the memory size of Reduce. We use 2GB in this tutorial.
 
 You need to make your `mapred-site.xml` similar to the following configuration:
 ```
@@ -137,15 +139,21 @@ You need to make your `mapred-site.xml` similar to the following configuration:
         <name>mapred.job.tracker</name>
         <value>129.105.126.130:9001</value>
     </property>
-
     <property>
         <name>mapred.tasktracker.map.tasks.maximum</name>
         <value>2</value>
     </property>
-
     <property>
         <name>mapred.tasktracker.reduce.tasks.maximum</name>
         <value>2</value>
+    </property>
+    <property>
+        <name>mapred.map.child.java.opts</name>
+        <value>-Xmx2048m</value>
+    </property>
+    <property>
+        <name>mapred.reduce.child.java.opts</name>
+        <value>-Xmx2048m</value>
     </property>
 </configuration>
 ```

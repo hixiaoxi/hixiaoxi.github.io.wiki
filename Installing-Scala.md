@@ -1,0 +1,1 @@
+Scala is necessary for Spark. If we want to install and test Spark. We need install Scala on every node of cluster first. Here is the tutorial for installing Scala.

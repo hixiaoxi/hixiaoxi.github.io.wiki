@@ -1,4 +1,4 @@
-Spark is a `distributed`, `in memory`, `real time` data processing framework.
+Spark is a `distributed`, `in memory`, `real time` data processing framework. To run programs faster, Spark provides primitives for `in-memory` cluster computing: your job can load data into memory and query it repeatedly much more quickly than with `disk-based` systems like Hadoop MapReduce. To make programming faster, Spark provides clean, concise APIs in `Scala`, `Java` and `Python`. You can also use Spark interactively from the Scala and Python shells to rapidly query big datasets.
 
 **About Hadoop and Spark:**
 

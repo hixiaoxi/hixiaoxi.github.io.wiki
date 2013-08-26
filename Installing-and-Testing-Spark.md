@@ -46,107 +46,34 @@ export SPARK_HOME=/files2/scratch/xiling/spark-0.7.3
 export PATH=$SPARK_HOME/bin:$PATH
 ```
 
-## Step 2: Testing Mahout
+## Step 2: Testing Spark
 We are ready for testing now.
 
-We will do 3 test examples in this tutorial.
-### Step 2.1: Twenty Newsgroups Classification Example
-The 20 Newsgroups data set is a collection of approximately 20,000 newsgroup documents, partitioned (nearly) evenly across 20 different newsgroups. The 20 newsgroups collection has become a popular data set for experiments in text applications of machine learning techniques, such as text classification and text clustering. We will use Mahout Bayes Classifier to create a model that would classify a new document into one of the 20 newsgroup.
+### Step 2.1: PI
+We will run a PI program which computes the value of PI.
 
-You need download data file first and then run this script in `mahout-distribution-0.8` folder: ./examples/bin/classify-20newsgroups.sh 
+At the top level folder of Spark you can run this command to compute PI: `./run spark.examples.SparkPi`
 
-**Note:**
-This script only download data from website, but it doesn't put test data into HDFS. So you need put test data into HDFS manually.
-
-You can download test data from this address: http://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz.
-
-Then unzip this package, you will get 20news-bydate-test and 20news-bydate-train/. Copy these two folder to HDFS:
-
-hadoop fs -put 20news-bydate-test 20news-bydate-train /tmp/mahout-work-download/20news-all
-
-Then you are ready to run this script in `mahout-distribution-0.8` folder: ./examples/bin/classify-20newsgroups.sh.
-
-And you will get the similar result:
+You will get the following output:
 ```
-=======================================================
-Confusion Matrix
--------------------------------------------------------
-a   b   c   d   e   f   g   h   i   j   k   l   m   n   o   p   q   r   s   t   u   <--Classified as
-381 0   0   0   0   9   1   0   0   0   1   0   0   2   0   1   0   0   3   0   0    |  398  a     = rec.motorcycles
-1   284 0   0   0   0   1   0   6   3   11  0   66  3   0   1   6   0   4   9   0    |  395  b     = comp.windows.x
-2   0   339 2   0   3   5   1   0   0   0   0   1   1   12  1   7   0   2   0   0    |  376  c     = talk.politics.mideast
-4   0   1   327 0   2   2   0   0   2   1   1   0   5   1   4   12  0   2   0   0    |  364  d     = talk.politics.guns
-7   0   4   32  27  7   7   2   0   12  0   0   6   0   100 9   7   31  0   0   0    |  251  e     = talk.religion.misc
-10  0   0   0   0   359 2   2   0   1   3   0   1   6   0   1   0   0   11  0   0    |  396  f     = rec.autos
-0   0   0   0   0   1   383 9   1   0   0   0   0   0   0   0   0   0   3   0   0    |  397  g     = rec.sport.baseball
-1   0   0   0   0   0   9   382 0   0   0   0   1   1   1   0   2   0   2   0   0    |  399  h     = rec.sport.hockey
-2   0   0   0   0   4   3   0   330 4   4   0   5   12  0   0   2   0   12  7   0    |  385  i     = comp.sys.mac.hardware
-0   3   0   0   0   0   1   0   0   368 0   0   10  4   1   3   2   0   2   0   0    |  394  j     = sci.space
-0   0   0   0   0   3   1   0   27  2   291 0   11  25  0   0   1   0   13  18  0    |  392  k     = comp.sys.ibm.pc.hardware
-8   0   1   109 0   6   11  4   1   18  0   98  1   3   11  10  27  1   1   0   0    |  310  l     = talk.politics.misc
-0   11  0   0   0   3   6   0   10  6   11  0   299 13  0   2   13  0   7   8   0    |  389  m     = comp.graphics
-6   0   1   0   0   4   2   0   5   2   12  0   8   321 0   4   14  0   8   6   0    |  393  n     = sci.electronics
-2   0   0   0   0   0   4   1   0   3   1   0   3   1   372 6   0   2   1   2   0    |  398  o     = soc.religion.christian
-4   0   0   1   0   2   3   3   0   4   2   0   7   12  6   342 1   0   9   0   0    |  396  p     = sci.med
-0   1   0   1   0   1   4   0   3   0   1   0   8   4   0   2   369 0   1   1   0    |  396  q     = sci.crypt
-10  0   4   10  1   5   6   2   2   6   2   0   2   1   86  15  14  152 0   1   0    |  319  r     = alt.atheism
-4   0   0   0   0   9   1   1   8   1   12  0   3   6   0   2   0   0   341 2   0    |  390  s     = misc.forsale
-8   5   0   0   0   1   6   0   8   5   50  0   40  2   1   0   9   0   3   256 0    |  394  t     = comp.os.ms-windows.misc
-0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0    |  0    u     = unknown
+...
+3/08/26 16:44:16 INFO scheduler.DAGScheduler: Final stage: Stage 0 (map at SparkPi.scala:18)
+13/08/26 16:44:16 INFO scheduler.DAGScheduler: Parents of final stage: List()
+13/08/26 16:44:16 INFO scheduler.DAGScheduler: Missing parents: List()
+13/08/26 16:44:16 INFO scheduler.DAGScheduler: Submitting Stage 0 (MappedRDD[1] at map at SparkPi.scala:18), which has no missing parents
+13/08/26 16:44:16 INFO scheduler.DAGScheduler: Submitting 2 missing tasks from Stage 0 (MappedRDD[1] at map at SparkPi.scala:18)
+13/08/26 16:44:16 INFO local.LocalScheduler: Running ResultTask(0, 0)
+13/08/26 16:44:17 INFO local.LocalScheduler: Size of task 0 is 1344 bytes
+13/08/26 16:44:17 INFO local.LocalScheduler: Fetching http://129.105.126.242:50575/jars/spark-examples_2.9.3-0.7.3.jar with timestamp 1377553456617
+13/08/26 16:44:17 INFO spark.Utils: Fetching http://129.105.126.242:50575/jars/spark-examples_2.9.3-0.7.3.jar to /tmp/fetchFileTemp4506501177031218931.tmp
+13/08/26 16:44:17 INFO local.LocalScheduler: Adding file:/tmp/spark-c771c84f-81fe-4742-95b8-2373e45f6088/spark-examples_2.9.3-0.7.3.jar to class loader
+13/08/26 16:44:17 INFO local.LocalScheduler: Finished ResultTask(0, 0)
+13/08/26 16:44:17 INFO local.LocalScheduler: Running ResultTask(0, 1)
+13/08/26 16:44:17 INFO local.LocalScheduler: Size of task 1 is 1344 bytes
+13/08/26 16:44:17 INFO scheduler.DAGScheduler: Completed ResultTask(0, 0)
+13/08/26 16:44:17 INFO local.LocalScheduler: Finished ResultTask(0, 1)
+13/08/26 16:44:17 INFO scheduler.DAGScheduler: Completed ResultTask(0, 1)
+13/08/26 16:44:17 INFO scheduler.DAGScheduler: Stage 0 (map at SparkPi.scala:18) finished in 0.330 s
+13/08/26 16:44:17 INFO spark.SparkContext: Job finished: reduce at SparkPi.scala:22, took 0.365590775 s
+Pi is roughly 3.13688
 ```
-
-### Step 2.2: Clustering of synthetic control data
-
-You can download test data set from this link: http://archive.ics.uci.edu/ml/databases/synthetic_control/synthetic_control.data. You will get a data file named `synthetic_control.data`.
-
-As the Mahout synthetic control API hard code the input path to `testdata` in HDFS, so you need create the folder in HDFS first and then put downloaded data into HDFS.
-
-You can use this command to make `testdata` folder in HDFS: `$HADOOP_HOME/bin/hadoop fs -mkdir testdata`.
-
-And you can use this command to put `synthetic_control.data` into HDFS: `$HADOOP_HOME/bin/hadoop fs -put <PATH TO synthetic_control.data> testdata`.
-
-Then you are ready to run this test example now, pick one of the following five examples and run it.
-
-```
-For canopy :
-$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.canopy.Job
-
-For kmeans :
-$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.kmeans.Job
-
-For fuzzykmeans :
-$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.fuzzykmeans.Job
-
-For dirichlet :
-$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.dirichlet.Job
-
-For meanshift :
-$MAHOUT_HOME/bin/mahout org.apache.mahout.clustering.syntheticcontrol.meanshift.Job
-```
-### Step 2.3: Parallel Frequent Pattern Mining
-Mahout has a Top K Parallel FPGrowth Implementation. It is based on this paper http://infolab.stanford.edu/~echang/recsys08-69.pdf with some optimisations in mining the data.
-
-You can download test data set from this website: http://fimi.ua.ac.be/data/. We will use `retail` data for the testing.
-
-Download `retail` data from this link: http://fimi.ua.ac.be/data/retail.dat.
-
-Then make directory and put data into the created directory by the following two commands:
-
-```
-$HADOOP_HOME/bin/hadoop fs -mkdir mahout-test/fpg
-$HADOOP_HOME/bin/hadoop fs -put <PATH TO retial.dat> mahout-test/fpg
-```
-
-Then you can write a command script to configure the parameter and run test. Here is my command script named `frequent-pattern-mining-retail-mapreduce.sh`.
-
-```
-nohup mahout fpg \
-    -i mahout-test/fpg/retail.dat \
-    -o mahout-test/fpg/retail-patterns \
-    -k 50 \
-    -method mapreduce \
-    -regex '[\ ]' \
-    -s 2 > mahout-retail-mapreduce-output 2>&1 &
-```
-
-Then you can simply run this command `./frequent-pattern-mining-retail-mapreduce.sh` to run the test in background. And all the output will store in mahout-retail-mapreduce-output. 

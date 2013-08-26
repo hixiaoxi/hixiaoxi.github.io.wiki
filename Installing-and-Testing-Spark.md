@@ -15,8 +15,8 @@ Before you install Spark on your Cluster, you need make sure that:
 ### Step 1.1: Downloading Spark
 You can download spark-0.7.3 from this [link](http://spark-project.org/download/spark-0.7.3-sources.tgz): http://spark-project.org/download/spark-0.7.3-sources.tgz.
 
-### Step 1.2: Installing Mahout
-Unpack the `spark-0.7.3-sources.tgz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf spark-0.7.3-sources.tgz`.
+### Step 1.2: Installing Spark
+Unpack the `spark-0.7.3-sources.tgz` in any directory you want. Use the this command for unpacking:`tar -xzvf spark-0.7.3-sources.tgz`.
 
 You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user spark-0.7.3`.
 

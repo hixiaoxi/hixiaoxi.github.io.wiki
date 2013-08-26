@@ -46,12 +46,8 @@ export SPARK_HOME=/files2/scratch/xiling/spark-0.7.3
 export PATH=$SPARK_HOME/bin:$PATH
 ```
 
-
-
-
-
 ## Step 2: Testing Mahout
-There is no need for configuring Mahout, so we are ready for testing now.
+We are ready for testing now.
 
 We will do 3 test examples in this tutorial.
 ### Step 2.1: Twenty Newsgroups Classification Example

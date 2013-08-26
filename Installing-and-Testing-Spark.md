@@ -4,59 +4,31 @@ Before you install Spark on your Cluster, you need make sure that:
 
     1. You have Hadoop installed on your Cluster system.
 
-    2. You have Scala installed on every node of your Cluster system.
+    2. You have **Scala 2.9.3** installed on every node of your Cluster system.
 
     3. You have edit ~/.bash_profile for Hadoop and Scala on every node of your Cluster system.
 
 
-
-
+## Step 1: Downloading and Installing Spark
+### Step 1.1: Downloading Spark
 You can download spark-0.7.3 from this [link](http://spark-project.org/download/spark-0.7.3-sources.tgz): http://spark-project.org/download/spark-0.7.3-sources.tgz.
 
+### Step 1.2: Installing Mahout
+Unpack the `spark-0.7.3-sources.tgz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf spark-0.7.3-sources.tgz`.
+
+You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user spark-0.7.3`.
+
+Then you need to configure the Hadoop version in SparkBuild.scala. This file is in this path: spark-0.7.3/project/SparkBuild.scala.
+
+You can set the Hadoop version in line 13, we use Hadoop 1.1.2, so our line 13 is: `val HADOOP_VERSION = "1.1.2"`.
+
+Then at the top level folder of Spark, you run this command to install: `sbt/sbt package`.
 
 **About Hadoop and Spark:**
 
 Spark uses the Hadoop core library to talk to HDFS and other Hadoop-supported storage systems. Because the HDFS protocol has changed in different versions of Hadoop, you must build Spark against the same version that your cluster runs. You can change the version by setting the HADOOP_VERSION variable at the top of project/SparkBuild.scala, then rebuilding Spark (sbt/sbt clean compile).
 
 Source codes are in this path: `spark-0.7.3/examples/src/main/scala/spark/examples`
-
-
-Apache Mahout which runs on Hadoop is a new Apache project to create scalable, machine learning algorithms. The Apache Mahout™ machine learning library's goal is to build scalable machine learning libraries.
-
-Before you install Mahout on your Cluster, you need make sure that:
-
-    1. You have Java and the latest JDK on your Cluster.
-
-    2. You have ssh on your Cluster.
-
-    3. You have Hadoop running on your Cluster.
-
-
-In this tutorial, we will configure and test Mahout on a Hadoop cluster with one master node and nine slave nodes.
-Master Node: 
-```
-129.105.126.242 priv-social10
-```
-Slave Nodes:
-```
-129.105.126.243 priv-social11
-129.105.126.244 priv-social12
-129.105.126.245 priv-social13
-129.105.126.246 priv-social14
-129.105.126.247 priv-social15
-129.105.126.248 priv-social16
-129.105.126.249 priv-social17
-129.105.126.250 priv-social18
-129.105.126.251 priv-social19
-```
-## Step 1: Download the Released Mahout
-### Step 1.1: Download
-You can use this [link](mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz) to download Mahout 0.8 (http://mirror.symnds.com/software/Apache/mahout/0.8/mahout-distribution-0.8.tar.gz)
-
-### Step 1.2: Installing Mahout
-Unpack the `mahout-distribution-0.8.tar.gz` in any directory you want, I put it in /tmp. Use the following command for unpacking:`tar -xzvf mahout-distribution-0.8.tar.gz`.
-
-You need to make sure that you are the owner of the directory you chose. Suppose that the user name of system is `user`, you can use the following command to give yourself the ownership of the directory,  :`chown -R user:user mahout-distribution-0.8`.
 
 ### Step 1.3: Setting Environment Variables
 
@@ -65,9 +37,16 @@ We need set HADOOP_HOME and MAHOUT_HOME before testing.
 export HADOOP_HOME=/tmp/hadoop-1.1.2
 export PATH=$HADOOP_HOME/bin:$PATH
 
-export MAHOUT_HOME=/tmp/mahout-distribution-0.8
-export PATH=$MAHOUT_HOME/bin:$PATH
+export SCALA_HOME=/files2/scratch/xiling/scala-2.9.3
+export PATH=$SCALA_HOME/bin:$PATH
+ 
+export SPARK_HOME=/files2/scratch/xiling/spark-0.7.3
+export PATH=$SPARK_HOME/bin:$PATH
 ```
+
+
+
+
 
 ## Step 2: Testing Mahout
 There is no need for configuring Mahout, so we are ready for testing now.
@@ -173,4 +152,3 @@ nohup mahout fpg \
 ```
 
 Then you can simply run this command `./frequent-pattern-mining-retail-mapreduce.sh` to run the test in background. And all the output will store in mahout-retail-mapreduce-output. 
-

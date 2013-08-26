@@ -1,8 +1,8 @@
 Scala is necessary for Spark. If we want to install and test Spark. We need install Scala on every node of cluster first. Here is the tutorial for installing Scala.
 
-Installing Scala is simple. Just download it and unzip it. You can download Scala from this link [link](www.scala-lang.org/files/archive/scala-2.10.2.tgz) www.scala-lang.org/files/archive/scala-2.10.2.tgz.
+Installing Scala is simple. Just download it and unzip it. You can download Scala from this [link](www.scala-lang.org/files/archive/scala-2.10.2.tgz) www.scala-lang.org/files/archive/scala-2.10.2.tgz.
 
-After downloading, you have a the file named scala-2.10.2.tgz. Unzip this file by using this command: `tar -xzvf scala-2.10.2.tgz`
+After downloading, you have a file named scala-2.10.2.tgz. Unzip this file by using this command: `tar -xzvf scala-2.10.2.tgz`
 
 Then you need to edit ~/.bash_profile to export the PATH for scala-2.10.2:
 ```

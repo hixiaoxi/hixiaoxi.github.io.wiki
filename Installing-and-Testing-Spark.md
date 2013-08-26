@@ -4,10 +4,12 @@ Before you install Spark on your Cluster, you need make sure that:
 
     1. You have Hadoop installed on your Cluster system.
 
-    2. You have **Scala 2.9.3** installed on every node of your Cluster system.
+    2. You have Scala 2.9.3 installed on every node of your Cluster system.
 
     3. You have edit ~/.bash_profile for Hadoop and Scala on every node of your Cluster system.
 
+
+**NOTE**: Only Scala 2.9.3 works with Spark 0.7.3.
 
 ## Step 1: Downloading and Installing Spark
 ### Step 1.1: Downloading Spark

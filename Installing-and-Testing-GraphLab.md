@@ -46,11 +46,29 @@ wget http://www.select.cs.cmu.edu/code/graphlab/datasets/smallnetflix_mm.validat
 
 Then under folder `graphlab/release/toolkits/collaborative_filtering`, run this command for testing `Collaborative Filtering`: `./als smallnetflix/ --max_iter=5 --lambda=0.065 --ncpus=8`.
 
+Above `als` command will run collaborative filtering Alternating Least Squares (ALS) algorithm, compare the result with `smallnetflix_mm.validate`, and delete all output file at last.
 
-Algorithm:
+If you want to check some recommendation, you can create a file named `smallnetflix_mm.predict` with the recommended items you want and save `smallnetflix_mm.predict` under folder `smallnetflix`. For example, if we want to know the rating of item `1` from user `135`, our `smallnetflix_mm.predict` will be:
+```
+135 1
+```
 
+Then we run this command under folder `graphlab/release/toolkits/collaborative_filtering` for `collaborative filtering` with output: 
+```
 ./als smallnetflix/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication
+```
+NOTE: you need to create a folder named `predication` under this path `graphlab/release/toolkits/collaborative_filtering/`
 
+After running the algorithm, the rating of item `1` from user `135` will be in the file named `predication_2_of_2` under `graphlab/release/toolkits/collaborative_filtering/predication`.
+
+The content of `predication_2_of_2` will be:
+```
+135	1	3.92686
+```
+
+`3.92686` is the rating computed by algorithm.
+
+## Step 3: Testing GraphLab Distributed
 Distributed Version:
 
 /files2/scratch/xiling/openmpi-1.7.2-installed/bin/mpiexec -n 2 -hostfile ~/machines release/toolkits/collaborative_filtering/als  --matrix release/toolkits/collaborative_filtering/smallnetflix/ --max_iter=3 --ncpus=1 --minval=1 --maxval=5 --predictions=out_file

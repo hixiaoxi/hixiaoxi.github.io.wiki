@@ -2,7 +2,7 @@ This tutorial will give the steps for installing and testing GraphLab.
 
 Before you install GraphLab on your Cluster, you need make sure that:
 
-    1. You ssh from one node of your cluster to every node of your cluster without password. This is required by distributed GraphLab.
+    1. You can ssh from one node of your cluster to every node of your cluster without password. This is required by distributed GraphLab.
 
 
 ## Step 1: Downloading and Installing GraphLab
@@ -25,15 +25,26 @@ cd release/toolkits/collaborative_filtering
 make -j4
 ```
 
-We will build only the `Collaborative Filtering` toolkit and will not need to obtain OpenCV, Eigen, etc used by the other toolkits.
+We will only build the `Collaborative Filtering` toolkit and will not need to obtain OpenCV, Eigen, etc used by the other toolkits.
 
 
+We are ready for testing local version of GraphLab now.
 
 
+## Step 2: Testing GraphLab Locally
+We will test `Collaborative Filtering` in this step.
 
-## Step 2: Testing Spark
-We are ready for testing now.
+At the top level folder of graphlab, we need change our directory to `Collaborative Filtering` by this command: `cd release/toolkits/collaborative_filtering`.
 
+You need download the test files: smallnetflix_mm.train and smallnetflix_mm.validate and save them inside a directory called `smallnetflix/` under folder `collaborative_filtering`. So the whole path of `smallnetflix` is `release/toolkits/collaborative_filtering/smallnetflix`.
+
+You can use these two commands to download the test file and save them under `smallnetflix`:
+```
+wget http://www.select.cs.cmu.edu/code/graphlab/datasets/smallnetflix_mm.train
+wget http://www.select.cs.cmu.edu/code/graphlab/datasets/smallnetflix_mm.validate
+```
+
+Then under folder `graphlab/release/toolkits/collaborative_filtering`, run this command for testing `Collaborative Filtering`: `./als smallnetflix/ --max_iter=5 --lambda=0.065 --ncpus=8`.
 
 
 Algorithm:

@@ -130,7 +130,9 @@ In `mapred-site.xml`, you should set three parameters: `mapred.job.tracker`, `ma
 
 `mapred.tasktracker.map.tasks.maximum` is the maximum number of Map function that can run simultaneously during one MapReduce job. If your computer has `two CPU`, then you can set this value to `2`. If your computer has `four CPU`, then you can set this value to `4` to take full advantage of your 'four CPU'. The maximum value of this parameter is the CPU number of your computer. `mapred.tasktracker.reduce.tasks.maximum` is the maximum number of Reduce function that can run simultaneously during one MapReduce job. `mapred.tasktracker.reduce.tasks.maximum` shares the same setting method with `mapred.tasktracker.map.tasks.maximum`. 
 
-If you run a big data example, you may need to modify the memory size for Map and Reduce. `mapred.map.child.java.opts` controls the memory size of Map. `mapred.reduce.child.java.opts` controls the memory size of Reduce. We use 2GB in this tutorial.
+If you run a big data example, you may need to modify the memory size for Map and Reduce. `mapred.map.child.java.opts` controls the memory size of Map. `mapred.reduce.child.java.opts` controls the memory size of Reduce. We use 2GB in this tutorial. 
+
+You can refer this [link](http://hadoop.apache.org/docs/stable/cluster_setup.html) (http://hadoop.apache.org/docs/stable/cluster_setup.html) for `Real-World Cluster Configurations`.
 
 You need to make your `mapred-site.xml` similar to the following configuration:
 ```

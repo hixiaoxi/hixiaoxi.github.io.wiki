@@ -16,12 +16,14 @@ make install
 This will install OpenMPI in the directory that you set in the configure command: `/ANY_PATH_YOU_WANT/openmpi-1.7.2-installed`
 
 ### Step 1.3: Setting Environment Variables
-
-We need set HADOOP_HOME and MAHOUT_HOME before testing.
+We need set OPENMPI_HOME and LD_LIBRARY_PATH before testing OpenMPI and GraphLab. Here is my setting:
 ```
 export OPENMPI_HOME=/files2/scratch/xiling/openmpi-1.7.2-installed
 export PATH=$OPENMPI_HOME/bin:$PATH
 export LD_LIBRARY_PATH=$OPENMPI_HOME/lib:$LD_LIBRARY_PATH
 ```
 
-## Step 2: Testing Mahout
+### Step 1.4: Copy openmpi-1.7.2-installed
+We have installed OpenMPI in one node of cluster. What we need do in this step is `scp` our whole `openmpi-1.7.2-installed` folder to other node of the cluster. Make sure that the path of `openmpi-1.7.2-installed` in each node of cluster is the same one.
+
+Then you are ready to test GraphLab distributed. Please refer step 3.3 in this [tutorial](https://github.com/hixiaoxi/hixiaoxi.github.io/wiki/Installing-and-Testing-GraphLab).

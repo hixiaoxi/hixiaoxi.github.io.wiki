@@ -111,3 +111,5 @@ Under the top level of `graphlab`, run the following command to test ALS distrib
 ```
 /files2/scratch/xiling/openmpi-1.7.2-installed/bin/mpiexec -n 2 -hostfile ~/machines release/toolkits/collaborative_filtering/als  --matrix release/toolkits/collaborative_filtering/smallnetflix/ --max_iter=3 --ncpus=1 --minval=1 --maxval=5 --predictions=out_file
 ```
+
+Make sure you have `smallnetflix` folder, please refer Step 2 in this tutorial.

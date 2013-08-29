@@ -103,7 +103,7 @@ You can also use IP address in `~/machines`:
 **NOTE:**make sure that each node of cluster has the `~/machines` file. Also make sure that you can `ssh` from any node of cluster to other node of cluster without password.
 ### Step 3.2: Copy GraphLab
 
-We have installed GraphLab in one node in the earlier part of this tutorial. What we need do in this step is scp your whole `graphlab` folder to other node of the cluster. Make sure that the path of `graphlab`in each node of cluster is the same one.
+We have installed GraphLab in one node in the earlier part of this tutorial. What we need do in this step is scp the whole `graphlab` folder to other node of the cluster. Make sure that the path of `graphlab`in each node of cluster is the same one.
 
 ### Step 3.3: Testing ALS distributed
 Under the top level of `graphlab`, run the following command to test ALS distributed:

@@ -70,7 +70,9 @@ The content of `predication_2_of_2` will be:
 
 ## Step 3: Testing GraphLab Distributed
 
-OpenMPI or MPICH2 is required for running GraphLab distributed.
+OpenMPI or MPICH2 is required for running GraphLab distributed. Please refer `installing OpenMPI` for details.
+
+
 
 Distributed Version:
 

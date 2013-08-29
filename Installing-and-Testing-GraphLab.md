@@ -69,6 +69,9 @@ The content of `predication_2_of_2` will be:
 `3.92686` is the rating computed by algorithm.
 
 ## Step 3: Testing GraphLab Distributed
+
+OpenMPI or MPICH2 is required for running GraphLab distributed.
+
 Distributed Version:
 
 /files2/scratch/xiling/openmpi-1.7.2-installed/bin/mpiexec -n 2 -hostfile ~/machines release/toolkits/collaborative_filtering/als  --matrix release/toolkits/collaborative_filtering/smallnetflix/ --max_iter=3 --ncpus=1 --minval=1 --maxval=5 --predictions=out_file

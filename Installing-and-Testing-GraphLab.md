@@ -72,13 +72,9 @@ The content of `predication_2_of_2` will be:
 
 OpenMPI or MPICH2 is required for running GraphLab distributed. Please refer `installing OpenMPI` for details.
 
+### Step 3.1: Create ~/machies
 
-
-Distributed Version:
-
-/files2/scratch/xiling/openmpi-1.7.2-installed/bin/mpiexec -n 2 -hostfile ~/machines release/toolkits/collaborative_filtering/als  --matrix release/toolkits/collaborative_filtering/smallnetflix/ --max_iter=3 --ncpus=1 --minval=1 --maxval=5 --predictions=out_file
-
-~/machines:
+You need create a host file named `machines` under your own home directory `~` in each node of the cluster. Here is my `~/machines`:
 ```
 social10
 social11
@@ -91,6 +87,27 @@ social17
 social18
 social19
 ```
+
+You can also use IP address:
+```
+10.1.1.242
+10.1.1.243
+10.1.1.244
+10.1.1.245
+10.1.1.246
+10.1.1.247
+10.1.1.248
+10.1.1.249
+10.1.1.250
+10.1.1.251
+```
+**NOTE:**make sure that each node of cluster has the `~/machines` file. Also make sure that you can `ssh` from any node of cluster to other node of cluster without password.
+ 
+Distributed Version:
+
+/files2/scratch/xiling/openmpi-1.7.2-installed/bin/mpiexec -n 2 -hostfile ~/machines release/toolkits/collaborative_filtering/als  --matrix release/toolkits/collaborative_filtering/smallnetflix/ --max_iter=3 --ncpus=1 --minval=1 --maxval=5 --predictions=out_file
+
+
 
 ### Step 1.3: Setting Environment Variables
 

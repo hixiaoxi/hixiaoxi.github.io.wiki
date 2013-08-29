@@ -70,7 +70,7 @@ The content of `predication_2_of_2` will be:
 
 ## Step 3: Testing GraphLab Distributed
 
-OpenMPI or MPICH2 is required for running GraphLab distributed. Please refer `installing OpenMPI` for details.
+OpenMPI or MPICH2 is required for running GraphLab distributed. Please refer [Installing OpenMPI](https://github.com/hixiaoxi/hixiaoxi.github.io/wiki/Installing-OpenMPI) for details.
 
 ### Step 3.1: Create ~/machies
 You need create a host file named `machines` under your own home directory `~` in each node of the cluster. Here is my `~/machines`:

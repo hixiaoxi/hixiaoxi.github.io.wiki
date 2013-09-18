@@ -113,3 +113,8 @@ Under the top level of `graphlab`, run the following command to test ALS distrib
 ```
 
 Make sure you have `smallnetflix` folder, please refer Step 2 in this tutorial.
+
+
+
+
+./sparse_als --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication

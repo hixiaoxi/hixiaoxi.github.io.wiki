@@ -118,3 +118,5 @@ Make sure you have `smallnetflix` folder, please refer Step 2 in this tutorial.
 
 
 ./sparse_als --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication
+
+./svdpp --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication

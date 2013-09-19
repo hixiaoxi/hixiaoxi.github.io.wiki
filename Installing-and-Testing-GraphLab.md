@@ -117,6 +117,12 @@ Make sure you have `smallnetflix` folder, please refer Step 2 in this tutorial.
 
 
 
+The algorithms:
 ./sparse_als --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication
 
 ./svdpp --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication
+
+Find line 500 - line 540:
+1. sed -n '500,540p' sorted_predication.readable 
+2. cat sorted_predication.readable | tail -n +500 | head -n 40 
+3. cat sorted_predication.readable | head -n 540 | tail -n +500 

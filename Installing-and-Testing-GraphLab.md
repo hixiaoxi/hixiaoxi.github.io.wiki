@@ -123,6 +123,13 @@ The algorithms:
 
 ./svdpp --matrix=original/ --max_iter=5 --lambda=0.065 --ncpus=4 --prediction=predication/predication
 ```
+
+```
+cat predication_1_of_2 >> predication
+cat predication_2_of_2 >> predication
+
+sort -g -k 3 -r predication > sorted_predication
+```
 Find line 500 - line 540:
 ```
 1. sed -n '500,540p' sorted_predication.readable 

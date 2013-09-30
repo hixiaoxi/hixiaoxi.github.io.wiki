@@ -150,8 +150,4 @@ Here are some Hadooop command:
 Enjoy Hadoop at Mac OS X system.
 
 
-
-
-
-
-
+./contrib/eclipse-plugin/hadoop-0.20.2-eclipse-plugin.jar

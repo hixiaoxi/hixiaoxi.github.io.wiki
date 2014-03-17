@@ -162,7 +162,7 @@ Then you can use this command to create `usertable` of Cassandra: `create keyspa
 Then change your KeySpace to usertable: `use usertable;`
 
 At last create the column for `usertable`: `create column family data with column_type = 'Standard' and comparator = 'UTF8Type';`
-###Step 4.3: Testing HBase
+###Step 4.3: Testing Cassandra
 In the folder `YCSB`, you can use this command to test Cassandra: 
 ```
 ./bin/ycsb load cassandra-10 -P workloads/workloada -p hosts=10.1.1.242,10.1.1.243,10.1.1.244,10.1.1.245,10.1.1.246,10.1.1.247,10.1.1.248,10.1.1.249,10.1.1.250,10.1.1.251 -p cassandra.connectionretries=1 -p cassandra.operationretries=1

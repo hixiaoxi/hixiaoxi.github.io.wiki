@@ -136,7 +136,7 @@ In the folder `YCSB`, you need simply run this command to install `YCSB`: `mvn c
 [INFO] ------------------------------------------------------------------------
 ```
 
-## Step 4: Testing HBase via YCSB
+## Step 4: Testing Cassandra via YCSB
 ###Step 4.1: Starting
 Before you test `Cassandra`, you need to make sure `Cassandra` on all cluster nodes have been already started. You can use this command `jps` to check whether `Cassandra` has been started or not. If you get the following output, then you are ready.
 ```

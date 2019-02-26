@@ -10,15 +10,15 @@ Before you install `HBase` on your Mac, you need make sure that:
 
 ## Step 1: Downloading and Installing HBase
 
-###Step 1.1: Downloading HBase
+### Step 1.1: Downloading HBase
 You can use this [link](http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) (http://apache.cs.utah.edu/hbase/stable/hbase-0.94.8.tar.gz) to download `hbase-0.94.8`.
-###Step 1.2: Installing HBase
+### Step 1.2: Installing HBase
 Unpack the `hbase-0.94.8.tar.gz` in any directory you want, I put it in `/usr/local/`. Use the following command for unpacking: `tar -xzvf hbase-0.94.8.tar.gz`.
 
 You need to make sure that you are the owner of the directory you chose. Suppose that the user name of your Mac OS X is `user`, you can use the following command to give yourself the ownership of the directory: `chown -R user:user hadoop-0.20.2`.
 ## Step 2: Configuring HBase
 There are three steps for configuring HBase.
-###Step 2.1: Configuring hbase-env.sh
+### Step 2.1: Configuring hbase-env.sh
 The path of this file is: `hbase-0.94.8/conf/hbase-env.sh`
 
 You need to modify the `JAVA_HOME` path first at line 29. Uncomment the export `JAVA_HOME` line (line 29) and set it to: `export JAVA_HOME=/Library/Java/Home`.
@@ -27,7 +27,7 @@ Then you need to modify the `HBASE_CLASSPATH` path first at line 32. Uncomment t
 
 At last, you need modify the `HADOOP_HEAPSIZE` at line 35. Uncomment the export HADOOP_HEAPSIZE line (line 35) and set it to: `export HBASE_HEAPSIZE=1000`.
 
-###Step 2.2: Configuring hbase-site.xml
+### Step 2.2: Configuring hbase-site.xml
 
 The path of this file is: `hbase-0.94.8/conf/hbase-site.xml`.
 
@@ -55,16 +55,16 @@ You need to make your `hbase-site.xml` similar to the following configuration:
 
 You may need to make folder for HBase in HDFS. As in `hbase-site.xml` my (above) `hbase.rootdir` is `hdfs://localhost:9000/hbase`, I need run this command under Hadoop folder to make the corresponding folder for HBase: `bin/hadoop dfs -mkdir hdfs://localhost:9000/hbase`. `hbase.cluster.distributed` means whether your system is distributed or not.
 
-###Step 2.3: Replacing Hadoop Core Jar File
+### Step 2.3: Replacing Hadoop Core Jar File
 As HBase use HDFS and HDFS comes from Hadoop, so you need to make sure the version of `hadoop-*-core.jar` in `hbase-0.94.8/lib` is the same with the version of `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`. If they are not the same, you need to replace the `hadoop-*-core.jar` in `hbase-0.94.8/lib` with `hadoop-0.20.2-core.jar` in `hadoop-0.20.2`.
 
 ## Step 3: Start, and Test
-###Step 3.1: Start
+### Step 3.1: Start
 Before you start HBase, you need to make sure Hadoop has been already started. You can use this [link](http://localhost:50070/dfshealth.jsp) to check the status of Hadoop: `http://localhost:50070/dfshealth.jsp`.
 
 At the directory `hbase-0.94.8/bin`, use this command to start HBase: `./start-hbase.sh`. If you meet the problem for starting `zookeeper`, `master`, or `regionserver`, use this command kill the process: `kill -9 process_number`. HBase's command `stop-all.sh` seems that can not close all process correctly sometimes. Then you can use this [link](http://localhost:60010/master-status) to check the status of HBase: `http://localhost:60010/master-status`. If you get the information page about HBase, your HBase is working now.
 
-###Step 3.2: Test
+### Step 3.2: Test
 At the directory 'hbase-0.94.8/bin', use this command to change into `HBase Shell`: `./hbase shell`. Then you will get into HBase Shell with following information:
 
 ```
